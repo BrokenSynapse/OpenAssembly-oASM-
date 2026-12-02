@@ -8,7 +8,7 @@ From a computer with a working Satellite Internet Relay connection, run `pkg ref
 
 Cerberus installers are WebAssembly binaries. Selene and Burmese installers are Lua and Python files. Use a GitHub branch for a rolling feed or a commit SHA for a fixed snapshot.
 
-## Cerberus Advanced Package Controller
+## Cerberus Assembly Package Catalogue
 
 Run `apc -y` to synchronize the GitHub catalog, `apc -li` to list releases, and `apc -i dc18` to install DC18. If an earlier installer already put the executable on disk, use `apc -if dc18` to replace it and bring it under APC management. `apc --help` lists the other flags.
 

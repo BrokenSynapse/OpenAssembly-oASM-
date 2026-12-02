@@ -11,7 +11,7 @@ typedef struct {
 } ApcPackage;
 
 static void apc_help(void){
-    cerberus_print("Advanced Package Controller\n"
+    cerberus_print("Assembly Package Catalogue\n"
         "apc -i NAME[@VERSION] | ./FILE.apc   Install\n"
         "  Stack -v (verbose), -f (force), or -n (skip dependencies) with -i\n"
         "apc -rm NAME | -rma NAME   Remove or purge declared configuration\n"
