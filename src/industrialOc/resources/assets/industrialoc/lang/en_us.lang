@@ -1,0 +1,123 @@
+tile.industrialoc.case.name=OpenAssembly Case (Tier 4)
+tile.industrialoc.gpu_server.name=oASM GPU Server
+item.industrialoc.server_motherboard.name=Socket S2 Motherboard
+item.industrialoc.industrial_bus.name=oASM Component Bus (+128)
+item.industrialoc.memory_t4.name=oASM RAM (Tier 4, 2 MiB)
+item.industrialoc.memory_t45.name=oASM RAM (Tier 4.5, 4 MiB)
+item.industrialoc.drive_t4.name=EasternAnalog Brown (16MB)
+tile.industrialoc.monitor.name=oASM Monitor (Tier 4)
+item.industrialoc.graphics_t4.name=TTX 680 Pi
+industrialoc.details.case=Hosts one OC server or industrial motherboard. The installed board determines the available component slots.
+industrialoc.details.gpu_server=Hosts up to 16 graphics cards for remote rendering.
+industrialoc.details.monitor=Displays the output of a connected graphics processor.
+industrialoc.details.server_motherboard=Fits a server rack or industrial case. Carries its installed components and supports two processor packages and four DIMMs.
+industrialoc.details.industrial_bus=Adds capacity for 128 connected components.
+industrialoc.details.memory_t4=Provides 2 MiB of system memory.
+industrialoc.details.memory_t45=Provides 4 MiB of system memory.
+industrialoc.details.drive_t4=Provides 16 MiB of persistent filesystem storage.
+industrialoc.details.graphics_t4=Link up to two matching cards in an oASM case for 1.5x fill and copy throughput.
+
+industrialoc.drive.address=Filesystem: %s
+industrialoc.drive.storage=Storage ID: %s
+industrialoc.drive.used=Used: %s / %s bytes
+item.industrialoc.assembly_eeprom.name=Assembly EEPROM
+industrialoc.details.assembly_eeprom=4 KiB of boot firmware. Install in the BIOS slot. To flash, hold the chip, put an assembly book in your off hand, and sneak-right-click in the air.
+item.industrialoc.install_cd.name=oASM Boot & Recovery Test Disc
+industrialoc.details.install_cd=Diagnostic media for testing native WASM boot and RAM recovery on a spare HDD.
+
+tile.industrialoc.cdrom.name=External CD-ROM Drive
+industrialoc.details.cdrom=Connect to the case directly or with OC cable. Use the front slot to insert a CD or eject it with an empty hand.
+
+item.industrialoc.lua_cd.name=Lua Runtime M-Disc
+item.industrialoc.openos_cd.name=OpenOS M-Disc
+industrialoc.details.lua_cd=Installs Lua on a blank HDD or upgrades an existing Lua runtime.
+industrialoc.details.openos_cd=Installs OpenOS and its Lua runtime on a blank HDD.
+
+
+item.industrialoc.m_disc.name=M-Disc
+industrialoc.details.m_disc=4,700,000 bytes of write-once optical media. Clearing a session does not restore recordable capacity.
+item.industrialoc.openos_lts_cd.name=Selene 1.0.0 M-Disc
+industrialoc.details.openos_lts_cd=Installs Selene directly onto a blank HDD.
+
+tile.industrialoc.peripheral_adapter.name=oASM Peripheral Adapter
+
+item.industrialoc.devkit_cd.name=oASM DevKit M-Disc
+item.industrialoc.bd_m_disc.name=Blank BD M-Disc
+tile.industrialoc.bus_cable.name=oASM Peripheral Cable
+tile.industrialoc.speaker.name=oASM Speaker
+
+item.industrialoc.stitch_cd.name=Retired Installation Disc
+
+item.industrialoc.vm_memory.name=Internal VM Memory
+item.industrialoc.burmese_cd.name=Burmese OS BD M-Disc
+
+item.industrialoc.python_cd.name=Python 3.15.2 Runtime BD M-Disc
+
+item.industrialoc.socket370_board.name=Socket Z Motherboard
+
+item.industrialoc.bitmax_z5.name=Bitmax Z5
+item.industrialoc.timax_s1540.name=Timax S1540
+item.industrialoc.buffered_dimm.name=8 MiB Buffered DIMM
+
+item.industrialoc.ttx_titan_b.name=TTX Titan B
+industrialoc.titan.memory=12 MiB LBM2
+industrialoc.titan.performance=Industry Leading FP2 Performance!
+industrialoc.details.ttx_titan_b=Single-card operation.
+industrialoc.680pi.memory=4 MiB VDDR5
+
+item.industrialoc.ttx_titan_s.name=TTX Titan S
+industrialoc.titans.memory=12 MiB VDDR5S
+industrialoc.details.ttx_titan_s=Link up to four matching cards. Each additional card adds 75% of single-card fill and copy throughput.
+
+item.industrialoc.benchmark_cd.name=RedBench M-Disc
+
+item.industrialoc.ttx_torr_t30.name=TTX Torr T30
+industrialoc.torr.memory=24 MiB VDDR5 | Compute and off-screen rendering | Requires display controller
+
+item.industrialoc.ttx_quinto_bg100.name=TTX Quinto BG100
+industrialoc.quinto.memory=32 MiB LBM2
+industrialoc.details.ttx_quinto_bg100=Link two matching cards for double throughput with mirrored VRAM.
+
+item.industrialoc.ttx_8800.name=8800 TTX
+industrialoc.8800.memory=768 KiB VDDR3
+industrialoc.8800.legend=Once a legend, always a legend, except maybe not anymore.
+industrialoc.details.ttx_8800=Single-card graphics with one sixth of the stock TTX 680 Pi raster and memory throughput.
+
+item.industrialoc.brown_32.name=EasternAnalog Brown (32MB)
+industrialoc.details.brown_32=32 MiB of persistent storage.
+item.industrialoc.velocirex.name=EasternAnalog VelociRex
+industrialoc.details.velocirex=12 MiB HDD with a fast random-access seek mechanism.
+
+item.industrialoc.simtongue.name=Simtongue 8MiB SSD
+industrialoc.details.simtongue=8 MiB solid-state storage with fast random reads and writes.
+tile.industrialoc.server_rack.name=OpenAssembly Server Rack
+item.industrialoc.chassis_1u.name=1U Server Chassis
+item.industrialoc.chassis_2u.name=2U Storage Chassis
+item.industrialoc.chassis_4u.name=4U GPU Chassis
+item.industrialoc.ethernet_switch.name=8-Port Ethernet Switch
+item.industrialoc.patch_cable.name=Ethernet Patch Cable
+item.industrialoc.rack_motherboard.name=Socket S2 Rack Motherboard
+
+item.industrialoc.ubermacro_z11.name=Ubermacro Z11
+
+item.industrialoc.timax_psy_7915x.name=Timax Psy 7915X
+
+item.industrialoc.vga_cable.name=VGA Cable
+
+item.industrialoc.peripheral_cable.name=Peripheral Cable
+tile.industrialoc.floppy_drive.name=Floppy Drive
+item.industrialoc.cerberus_cd.name=Cerberus M-Disc
+
+tile.industrialoc.satellite_relay.name=Satellite Internet Relay
+
+tile.industrialoc.redstone_io.name=Redstone I/O
+tile.industrialoc.control_panel.name=Control Panel
+tile.industrialoc.wide_control_panel.name=Wide Control Panel
+tile.industrialoc.control_console.name=Control Console
+tile.industrialoc.wide_control_console.name=Wide Control Console
+tile.industrialoc.analog_gauge.name=Analog Gauge
+tile.industrialoc.bar_gauge.name=Bar Gauge
+tile.industrialoc.slider_panel.name=Slider Panel
+tile.industrialoc.switch_panel.name=Switch Panel
+tile.industrialoc.slider_console.name=Slider Console
+tile.industrialoc.switch_console.name=Switch Console

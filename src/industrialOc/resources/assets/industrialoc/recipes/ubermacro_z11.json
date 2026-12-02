@@ -1,0 +1,29 @@
+{
+  "type": "industrialoc:silicon",
+  "pattern": [
+    "gqg",
+    "rbr",
+    "igi"
+  ],
+  "key": {
+    "q": {
+      "item": "minecraft:quartz"
+    },
+    "g": {
+      "item": "minecraft:gold_ingot"
+    },
+    "r": {
+      "item": "minecraft:redstone"
+    },
+    "b": {
+      "item": "minecraft:comparator"
+    },
+    "i": {
+      "item": "minecraft:iron_ingot"
+    }
+  },
+  "result": {
+    "item": "industrialoc:ubermacro_z11",
+    "count": 1
+  }
+}

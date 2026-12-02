@@ -1,0 +1,58 @@
+{
+ "parent": "block/cube",
+ "textures": {
+  "north": "industrialoc:blocks/monitor_front",
+  "south": "industrialoc:blocks/monitor_back",
+  "west": "industrialoc:blocks/monitor_side",
+  "east": "industrialoc:blocks/monitor_side",
+  "up": "industrialoc:blocks/monitor_side",
+  "down": "industrialoc:blocks/monitor_side",
+  "particle": "industrialoc:blocks/monitor_side",
+  "vga": "minecraft:blocks/concrete_blue",
+  "metal": "minecraft:blocks/iron_block",
+  "hole": "minecraft:blocks/concrete_black",
+  "socket": "minecraft:blocks/iron_block",
+  "cavity": "minecraft:blocks/concrete_black",
+  "tongue": "minecraft:blocks/hardened_clay_stained_gray"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    16,
+    16,
+    16
+   ],
+   "faces": {
+    "north": {
+     "texture": "#north",
+     "cullface": "north"
+    },
+    "south": {
+     "texture": "#south",
+     "cullface": "south"
+    },
+    "east": {
+     "texture": "#east",
+     "cullface": "east"
+    },
+    "west": {
+     "texture": "#west",
+     "cullface": "west"
+    },
+    "up": {
+     "texture": "#up",
+     "cullface": "up"
+    },
+    "down": {
+     "texture": "#down",
+     "cullface": "down"
+    }
+   }
+  }
+ ]
+}

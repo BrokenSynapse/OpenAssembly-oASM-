@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "industrialoc:control_panel_housing",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "industrialoc:control_panel_housing",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "industrialoc:control_panel_housing",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "industrialoc:control_panel_housing",
+      "y": 270
+    }
+  }
+}

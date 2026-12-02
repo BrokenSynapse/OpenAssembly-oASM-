@@ -1,0 +1,29 @@
+{
+  "type": "industrialoc:silicon",
+  "pattern": [
+    "qgq",
+    "rbr",
+    "igi"
+  ],
+  "key": {
+    "q": {
+      "item": "minecraft:quartz"
+    },
+    "g": {
+      "item": "minecraft:gold_ingot"
+    },
+    "r": {
+      "item": "minecraft:redstone"
+    },
+    "b": {
+      "item": "minecraft:comparator"
+    },
+    "i": {
+      "item": "minecraft:iron_ingot"
+    }
+  },
+  "result": {
+    "item": "industrialoc:rack_motherboard",
+    "count": 1
+  }
+}

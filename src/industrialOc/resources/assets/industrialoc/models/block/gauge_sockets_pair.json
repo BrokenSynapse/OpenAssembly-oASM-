@@ -1,0 +1,202 @@
+{
+  "textures": {
+    "particle": "industrialoc:blocks/control_housing",
+    "socket_bezel": "minecraft:blocks/concrete_gray",
+    "socket_cavity": "minecraft:blocks/concrete_black",
+    "socket_contact": "minecraft:blocks/gold_block"
+  },
+  "elements": [
+    {
+      "from": [
+        4.14,
+        7.22,
+        16
+      ],
+      "to": [
+        7.06,
+        8.78,
+        16.13
+      ],
+      "faces": {
+        "north": {
+          "texture": "#socket_bezel"
+        },
+        "south": {
+          "texture": "#socket_bezel"
+        },
+        "east": {
+          "texture": "#socket_bezel"
+        },
+        "west": {
+          "texture": "#socket_bezel"
+        },
+        "up": {
+          "texture": "#socket_bezel"
+        },
+        "down": {
+          "texture": "#socket_bezel"
+        }
+      }
+    },
+    {
+      "from": [
+        4.5,
+        7.49,
+        16.07
+      ],
+      "to": [
+        6.7,
+        8.51,
+        16.2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#socket_cavity"
+        },
+        "south": {
+          "texture": "#socket_cavity"
+        },
+        "east": {
+          "texture": "#socket_cavity"
+        },
+        "west": {
+          "texture": "#socket_cavity"
+        },
+        "up": {
+          "texture": "#socket_cavity"
+        },
+        "down": {
+          "texture": "#socket_cavity"
+        }
+      }
+    },
+    {
+      "from": [
+        4.77,
+        7.88,
+        16.13
+      ],
+      "to": [
+        6.43,
+        8.12,
+        16.26
+      ],
+      "faces": {
+        "north": {
+          "texture": "#socket_contact"
+        },
+        "south": {
+          "texture": "#socket_contact"
+        },
+        "east": {
+          "texture": "#socket_contact"
+        },
+        "west": {
+          "texture": "#socket_contact"
+        },
+        "up": {
+          "texture": "#socket_contact"
+        },
+        "down": {
+          "texture": "#socket_contact"
+        }
+      }
+    },
+    {
+      "from": [
+        8.94,
+        7.22,
+        16
+      ],
+      "to": [
+        11.86,
+        8.78,
+        16.13
+      ],
+      "faces": {
+        "north": {
+          "texture": "#socket_bezel"
+        },
+        "south": {
+          "texture": "#socket_bezel"
+        },
+        "east": {
+          "texture": "#socket_bezel"
+        },
+        "west": {
+          "texture": "#socket_bezel"
+        },
+        "up": {
+          "texture": "#socket_bezel"
+        },
+        "down": {
+          "texture": "#socket_bezel"
+        }
+      }
+    },
+    {
+      "from": [
+        9.3,
+        7.49,
+        16.07
+      ],
+      "to": [
+        11.5,
+        8.51,
+        16.2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#socket_cavity"
+        },
+        "south": {
+          "texture": "#socket_cavity"
+        },
+        "east": {
+          "texture": "#socket_cavity"
+        },
+        "west": {
+          "texture": "#socket_cavity"
+        },
+        "up": {
+          "texture": "#socket_cavity"
+        },
+        "down": {
+          "texture": "#socket_cavity"
+        }
+      }
+    },
+    {
+      "from": [
+        9.57,
+        7.88,
+        16.13
+      ],
+      "to": [
+        11.23,
+        8.12,
+        16.26
+      ],
+      "faces": {
+        "north": {
+          "texture": "#socket_contact"
+        },
+        "south": {
+          "texture": "#socket_contact"
+        },
+        "east": {
+          "texture": "#socket_contact"
+        },
+        "west": {
+          "texture": "#socket_contact"
+        },
+        "up": {
+          "texture": "#socket_contact"
+        },
+        "down": {
+          "texture": "#socket_contact"
+        }
+      }
+    }
+  ]
+}

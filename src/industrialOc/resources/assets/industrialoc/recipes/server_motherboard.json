@@ -1,0 +1,1 @@
+{"type": "industrialoc:silicon", "pattern": ["igi", "qrq", "igi"], "key": {"i": {"item": "minecraft:iron_ingot"}, "g": {"item": "minecraft:gold_ingot"}, "r": {"item": "minecraft:redstone"}, "q": {"item": "minecraft:quartz"}}, "result": {"item": "industrialoc:server_motherboard"}}

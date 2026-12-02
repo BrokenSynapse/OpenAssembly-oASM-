@@ -1,0 +1,27 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "opencomputers"
+  }
+ ],
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "iii",
+  "rhr"
+ ],
+ "key": {
+  "i": {
+   "item": "minecraft:iron_ingot"
+  },
+  "r": {
+   "item": "minecraft:redstone"
+  },
+  "h": {
+   "item": "minecraft:hopper"
+  }
+ },
+ "result": {
+  "item": "industrialoc:floppy_drive"
+ }
+}

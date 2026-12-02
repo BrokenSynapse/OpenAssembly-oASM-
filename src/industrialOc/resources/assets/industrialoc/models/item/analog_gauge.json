@@ -1,0 +1,20 @@
+{
+  "parent": "industrialoc:block/analog_gauge",
+  "display": {
+    "gui": {
+      "rotation": [
+        22,
+        155,
+        0
+      ],
+      "scale": [
+        0.75,
+        0.75,
+        0.75
+      ]
+    }
+  },
+  "textures": {
+    "north": "industrialoc:blocks/control_dial"
+  }
+}

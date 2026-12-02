@@ -1,0 +1,4 @@
+name=Shell
+extension=sh bat
+keywords=if then else for do done
+comment=#

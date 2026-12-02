@@ -1,0 +1,48 @@
+{
+  "textures": {
+    "particle": "industrialoc:blocks/control_housing",
+    "north": "industrialoc:blocks/control_housing",
+    "south": "industrialoc:blocks/control_housing",
+    "east": "industrialoc:blocks/control_housing",
+    "west": "industrialoc:blocks/control_housing",
+    "up": "industrialoc:blocks/control_housing",
+    "down": "industrialoc:blocks/control_housing",
+    "socket_bezel": "minecraft:blocks/concrete_gray",
+    "socket_cavity": "minecraft:blocks/concrete_black",
+    "socket_contact": "minecraft:blocks/gold_block"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#north"
+        },
+        "south": {
+          "texture": "#south"
+        },
+        "east": {
+          "texture": "#east"
+        },
+        "west": {
+          "texture": "#west"
+        },
+        "up": {
+          "texture": "#up"
+        },
+        "down": {
+          "texture": "#down"
+        }
+      }
+    }
+  ]
+}

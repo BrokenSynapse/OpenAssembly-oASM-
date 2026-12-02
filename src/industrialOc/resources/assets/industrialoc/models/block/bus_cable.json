@@ -1,0 +1,1 @@
+{"textures": {"particle": "minecraft:blocks/coal_block"}, "elements": [{"from": [5, 5, 5], "to": [11, 11, 11], "faces": {"up": {"texture": "#particle"}, "down": {"texture": "#particle"}, "north": {"texture": "#particle"}, "south": {"texture": "#particle"}, "west": {"texture": "#particle"}, "east": {"texture": "#particle"}}}]}

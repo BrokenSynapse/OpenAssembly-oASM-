@@ -1,0 +1,1 @@
+{"type":"minecraft:crafting_shaped","pattern":["III","RCD","III"],"key":{"I":{"item":"minecraft:iron_ingot"},"R":{"item":"minecraft:redstone"},"C":{"item":"industrialoc:install_cd"},"D":{"item":"minecraft:dispenser"}},"result":{"item":"industrialoc:cdrom"}}

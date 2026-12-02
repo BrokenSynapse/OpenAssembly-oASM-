@@ -1,0 +1,25 @@
+{
+  "type": "industrialoc:silicon",
+  "pattern": [
+    "qii",
+    "rgr",
+    "iii"
+  ],
+  "key": {
+    "i": {
+      "item": "minecraft:iron_ingot"
+    },
+    "g": {
+      "item": "minecraft:gold_ingot"
+    },
+    "r": {
+      "item": "minecraft:redstone"
+    },
+    "q": {
+      "item": "minecraft:quartz"
+    }
+  },
+  "result": {
+    "item": "industrialoc:socket370_board"
+  }
+}

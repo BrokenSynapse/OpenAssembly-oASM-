@@ -1,0 +1,68 @@
+{
+  "variants": {
+    "part=0": {
+      "model": "industrialoc:satellite_relay_panel_0",
+      "y": 0
+    },
+    "part=1": {
+      "model": "industrialoc:satellite_relay_panel_1",
+      "y": 0
+    },
+    "part=2": {
+      "model": "industrialoc:satellite_relay_panel_2",
+      "y": 0
+    },
+    "part=3": {
+      "model": "industrialoc:satellite_relay_panel_3",
+      "y": 0
+    },
+    "part=4": {
+      "model": "industrialoc:satellite_relay_panel_5",
+      "y": 0
+    },
+    "part=5": {
+      "model": "industrialoc:satellite_relay_panel_6",
+      "y": 0
+    },
+    "part=6": {
+      "model": "industrialoc:satellite_relay_panel_7",
+      "y": 0
+    },
+    "part=7": {
+      "model": "industrialoc:satellite_relay_panel_8",
+      "y": 0
+    },
+    "part=8": {
+      "model": "industrialoc:satellite_relay_panel_0",
+      "y": 90
+    },
+    "part=9": {
+      "model": "industrialoc:satellite_relay_panel_1",
+      "y": 90
+    },
+    "part=10": {
+      "model": "industrialoc:satellite_relay_panel_2",
+      "y": 90
+    },
+    "part=11": {
+      "model": "industrialoc:satellite_relay_panel_3",
+      "y": 90
+    },
+    "part=12": {
+      "model": "industrialoc:satellite_relay_panel_5",
+      "y": 90
+    },
+    "part=13": {
+      "model": "industrialoc:satellite_relay_panel_6",
+      "y": 90
+    },
+    "part=14": {
+      "model": "industrialoc:satellite_relay_panel_7",
+      "y": 90
+    },
+    "part=15": {
+      "model": "industrialoc:satellite_relay_panel_8",
+      "y": 90
+    }
+  }
+}

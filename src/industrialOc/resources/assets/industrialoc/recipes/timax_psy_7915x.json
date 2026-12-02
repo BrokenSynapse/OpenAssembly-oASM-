@@ -1,0 +1,25 @@
+{
+  "type": "industrialoc:silicon",
+  "pattern": [
+    "qgq",
+    "rqr",
+    "igi"
+  ],
+  "key": {
+    "i": {
+      "item": "minecraft:iron_nugget"
+    },
+    "g": {
+      "item": "minecraft:gold_nugget"
+    },
+    "r": {
+      "item": "minecraft:redstone"
+    },
+    "q": {
+      "item": "minecraft:quartz"
+    }
+  },
+  "result": {
+    "item": "industrialoc:timax_psy_7915x"
+  }
+}

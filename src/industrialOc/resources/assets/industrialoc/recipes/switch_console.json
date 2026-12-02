@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "aaa",
+    "ipi",
+    "iii"
+  ],
+  "key": {
+    "a": {
+      "item": "minecraft:lever"
+    },
+    "i": {
+      "item": "minecraft:iron_ingot"
+    },
+    "p": {
+      "item": "industrialoc:control_console"
+    }
+  },
+  "result": {
+    "item": "industrialoc:switch_console"
+  }
+}

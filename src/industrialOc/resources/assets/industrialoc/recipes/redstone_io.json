@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": ["iri", "rcr", "iri"],
+  "key": {
+    "i": { "item": "minecraft:iron_ingot" },
+    "r": { "item": "minecraft:redstone" },
+    "c": { "item": "minecraft:comparator" }
+  },
+  "result": { "item": "industrialoc:redstone_io" }
+}

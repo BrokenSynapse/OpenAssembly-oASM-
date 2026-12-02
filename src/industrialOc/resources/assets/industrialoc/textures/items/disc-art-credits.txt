@@ -1,0 +1,4 @@
+Lua logo copyright 1998 Lua.org. Graphic design by Alexandre Nakonechnyj.
+Official logo and usage terms: https://www.lua.org/images/
+The OpenOS disc faces use the OpenComputers GUI logo from the OpenComputers project.
+The Stitch and oASM DevKit marks are based on the supplied project artwork.

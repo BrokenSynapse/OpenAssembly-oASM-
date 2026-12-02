@@ -1,0 +1,36 @@
+{
+  "variants": {
+    "facing=north,mast=false": {
+      "model": "industrialoc:satellite_relay",
+      "y": 0
+    },
+    "facing=east,mast=false": {
+      "model": "industrialoc:satellite_relay",
+      "y": 90
+    },
+    "facing=south,mast=false": {
+      "model": "industrialoc:satellite_relay",
+      "y": 180
+    },
+    "facing=west,mast=false": {
+      "model": "industrialoc:satellite_relay",
+      "y": 270
+    },
+    "facing=north,mast=true": {
+      "model": "industrialoc:satellite_relay_stand",
+      "y": 0
+    },
+    "facing=east,mast=true": {
+      "model": "industrialoc:satellite_relay_stand",
+      "y": 90
+    },
+    "facing=south,mast=true": {
+      "model": "industrialoc:satellite_relay_stand",
+      "y": 180
+    },
+    "facing=west,mast=true": {
+      "model": "industrialoc:satellite_relay_stand",
+      "y": 270
+    }
+  }
+}

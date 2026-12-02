@@ -1,0 +1,66 @@
+{
+  "dc-oasm": {
+    "name": "Draconic Control Redux for oASM",
+    "version": "18.0",
+    "installers": {
+      "cerberus": {
+        "file": "installers/dc-oasm/cerberus.wasm",
+        "launch": "/home/dc18c.wasm"
+      },
+      "selene": {
+        "file": "installers/dc-oasm/selene.lua",
+        "launch": "run dc18c.lua"
+      },
+      "burmese": {
+        "file": "installers/dc-oasm/burmese.py",
+        "launch": "python /home/dc18c.py"
+      }
+    }
+  },
+  "pm-oasm": {
+    "name": "Power Monitor for oASM",
+    "version": "1.0",
+    "installers": {
+      "cerberus": {
+        "file": "installers/pm-oasm/cerberus.wasm",
+        "launch": "pm.wasm"
+      },
+      "selene": {
+        "file": "installers/pm-oasm/selene.lua",
+        "launch": "run pm.lua"
+      },
+      "burmese": {
+        "file": "installers/pm-oasm/burmese.py",
+        "launch": "python pm.py"
+      }
+    }
+  },
+  "notepad--": {
+    "name": "Notepad--",
+    "version": "1.0",
+    "installers": {
+      "cerberus": {
+        "file": "installers/notepad--/cerberus.wasm",
+        "launch": "notepad.wasm"
+      },
+      "selene": {
+        "file": "installers/notepad--/selene.lua",
+        "launch": "run notepad.lua"
+      },
+      "burmese": {
+        "file": "installers/notepad--/burmese.py",
+        "launch": "python notepad.py"
+      }
+    }
+  },
+  "gauge-demo": {
+    "name": "Cerberus gauge demo",
+    "version": "1.0",
+    "installers": {
+      "cerberus": {
+        "file": "installers/gauge-demo/cerberus.wasm",
+        "launch": "/home/gauge-demo.wasm"
+      }
+    }
+  }
+}

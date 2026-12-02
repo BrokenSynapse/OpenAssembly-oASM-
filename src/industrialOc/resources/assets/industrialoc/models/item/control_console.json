@@ -1,0 +1,17 @@
+{
+  "parent": "industrialoc:block/control_console_housing",
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        155,
+        0
+      ],
+      "scale": [
+        0.82,
+        0.82,
+        0.82
+      ]
+    }
+  }
+}

@@ -1,0 +1,376 @@
+{
+ "parent": "block/block",
+ "textures": {
+  "all": "industrialoc:blocks/case_side",
+  "socket": "minecraft:blocks/iron_block",
+  "cavity": "minecraft:blocks/concrete_black",
+  "tongue": "minecraft:blocks/hardened_clay_stained_gray",
+  "particle": "industrialoc:blocks/case_side",
+  "top": "industrialoc:blocks/case_top",
+  "frame": "minecraft:blocks/concrete_gray",
+  "graphite": "minecraft:blocks/concrete_black",
+  "contact": "minecraft:blocks/gold_block"
+ },
+ "elements": [
+  {
+   "name": "Chassis",
+   "from": [
+    1,
+    1,
+    12
+   ],
+   "to": [
+    15,
+    15,
+    16
+   ],
+   "faces": {
+    "north": {
+     "texture": "#all"
+    },
+    "south": {
+     "texture": "#all"
+    },
+    "east": {
+     "texture": "#all"
+    },
+    "west": {
+     "texture": "#all"
+    },
+    "up": {
+     "texture": "#top"
+    },
+    "down": {
+     "texture": "#top"
+    }
+   }
+  },
+  {
+   "name": "Front flange",
+   "from": [
+    1,
+    1,
+    10.5
+   ],
+   "to": [
+    15,
+    15,
+    12
+   ],
+   "faces": {
+    "north": {
+     "texture": "#graphite"
+    },
+    "south": {
+     "texture": "#graphite"
+    },
+    "east": {
+     "texture": "#graphite"
+    },
+    "west": {
+     "texture": "#graphite"
+    },
+    "up": {
+     "texture": "#graphite"
+    },
+    "down": {
+     "texture": "#graphite"
+    }
+   }
+  },
+  {
+   "name": "Inset panel",
+   "from": [
+    2,
+    2,
+    9
+   ],
+   "to": [
+    14,
+    14,
+    10.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#frame"
+    },
+    "south": {
+     "texture": "#frame"
+    },
+    "east": {
+     "texture": "#frame"
+    },
+    "west": {
+     "texture": "#frame"
+    },
+    "up": {
+     "texture": "#frame"
+    },
+    "down": {
+     "texture": "#frame"
+    }
+   }
+  },
+  {
+   "name": "Interface surround",
+   "from": [
+    4,
+    3,
+    7.5
+   ],
+   "to": [
+    12,
+    13,
+    9
+   ],
+   "faces": {
+    "north": {
+     "texture": "#graphite"
+    },
+    "south": {
+     "texture": "#graphite"
+    },
+    "east": {
+     "texture": "#graphite"
+    },
+    "west": {
+     "texture": "#graphite"
+    },
+    "up": {
+     "texture": "#graphite"
+    },
+    "down": {
+     "texture": "#graphite"
+    }
+   }
+  },
+  {
+   "name": "Interface face",
+   "from": [
+    5,
+    4,
+    6
+   ],
+   "to": [
+    11,
+    12,
+    7.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#frame"
+    },
+    "south": {
+     "texture": "#frame"
+    },
+    "east": {
+     "texture": "#frame"
+    },
+    "west": {
+     "texture": "#frame"
+    },
+    "up": {
+     "texture": "#frame"
+    },
+    "down": {
+     "texture": "#frame"
+    }
+   }
+  },
+  {
+   "name": "Upper recess",
+   "from": [
+    6.5,
+    10,
+    5.955
+   ],
+   "to": [
+    9.5,
+    10.75,
+    6.03
+   ],
+   "faces": {
+    "north": {
+     "texture": "#graphite"
+    },
+    "south": {
+     "texture": "#graphite"
+    },
+    "east": {
+     "texture": "#graphite"
+    },
+    "west": {
+     "texture": "#graphite"
+    },
+    "up": {
+     "texture": "#graphite"
+    },
+    "down": {
+     "texture": "#graphite"
+    }
+   }
+  },
+  {
+   "name": "Rear port plate",
+   "from": [
+    5.6,
+    6.3,
+    5.94
+   ],
+   "to": [
+    10.4,
+    9.7,
+    6
+   ],
+   "faces": {
+    "north": {
+     "texture": "#graphite"
+    }
+   }
+  },
+  {
+   "name": "Peripheral port 1 bezel",
+   "from": [
+    8.209999999999999,
+    7,
+    5.91
+   ],
+   "to": [
+    10.03,
+    9,
+    6
+   ],
+   "faces": {
+    "north": {
+     "texture": "#socket"
+    }
+   }
+  },
+  {
+   "name": "Peripheral port 1 socket",
+   "from": [
+    8.42,
+    7.22,
+    5.88
+   ],
+   "to": [
+    9.819999999999999,
+    8.78,
+    6
+   ],
+   "faces": {
+    "north": {
+     "texture": "#cavity"
+    }
+   }
+  },
+  {
+   "name": "Peripheral port 1 tongue",
+   "from": [
+    8.629999999999999,
+    7.49,
+    5.85
+   ],
+   "to": [
+    9.61,
+    7.79,
+    6
+   ],
+   "faces": {
+    "north": {
+     "texture": "#tongue"
+    }
+   }
+  },
+  {
+   "name": "Peripheral port 1 contacts",
+   "from": [
+    8.719999999999999,
+    7.7,
+    5.83
+   ],
+   "to": [
+    9.52,
+    7.79,
+    6
+   ],
+   "faces": {
+    "north": {
+     "texture": "#contact"
+    }
+   }
+  },
+  {
+   "name": "Peripheral port 2 bezel",
+   "from": [
+    5.97,
+    7,
+    5.91
+   ],
+   "to": [
+    7.79,
+    9,
+    6
+   ],
+   "faces": {
+    "north": {
+     "texture": "#socket"
+    }
+   }
+  },
+  {
+   "name": "Peripheral port 2 socket",
+   "from": [
+    6.18,
+    7.22,
+    5.88
+   ],
+   "to": [
+    7.58,
+    8.78,
+    6
+   ],
+   "faces": {
+    "north": {
+     "texture": "#cavity"
+    }
+   }
+  },
+  {
+   "name": "Peripheral port 2 tongue",
+   "from": [
+    6.39,
+    7.49,
+    5.85
+   ],
+   "to": [
+    7.37,
+    7.79,
+    6
+   ],
+   "faces": {
+    "north": {
+     "texture": "#tongue"
+    }
+   }
+  },
+  {
+   "name": "Peripheral port 2 contacts",
+   "from": [
+    6.4799999999999995,
+    7.7,
+    5.83
+   ],
+   "to": [
+    7.28,
+    7.79,
+    6
+   ],
+   "faces": {
+    "north": {
+     "texture": "#contact"
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+DEVKIT boot media
+devices shows installed CPU count, memory and disk capacity.
+install confirm writes a boot image and IOC data partition to a blank selected HDD.
+mount refreshes the root HDD directory and the ISO directory at /cd.
+ls, pwd, cd, cat, cp and df inspect or copy files. HDD names are case insensitive in this shell.
+edit NAME replaces a file; finish with a single period. Up/down recall shell commands.
+cc SOURCE -o DEST and asm SOURCE -o DEST run the bundled C subset compiler and WAT subset assembler inside IOC memory.
+exec FILE runs an executable. validate FILE parses and resolves its entry.
+bat FILE executes command lines in order, stopping at the first nonzero status. # begins a comment line.
+Try bat /build.bat after installation. hex FILE OFFSET prints up to 128 bytes.
+Read abi.txt and ioc.h for hardware programming. WASI children use guest buffers and files.

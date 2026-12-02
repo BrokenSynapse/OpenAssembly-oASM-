@@ -1,0 +1,12 @@
+{
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "industrialoc:blocks/sir_alloy",
+    "alloy": "industrialoc:blocks/sir_alloy",
+    "steel": "industrialoc:blocks/sir_steel"
+  },
+  "elements": [
+    {"name":"mast tube","from":[6,0,6],"to":[10,16,10],"faces":{"down":{"texture":"#alloy","uv":[0,0,16,16]},"up":{"texture":"#alloy","uv":[0,0,16,16]},"north":{"texture":"#alloy","uv":[0,0,16,16]},"south":{"texture":"#alloy","uv":[0,0,16,16]},"west":{"texture":"#alloy","uv":[0,0,16,16]},"east":{"texture":"#alloy","uv":[0,0,16,16]}}},
+    {"name":"sleeve joint","from":[5.65,0,5.65],"to":[10.35,2.25,10.35],"faces":{"down":{"texture":"#steel","uv":[0,0,16,16]},"up":{"texture":"#steel","uv":[0,0,16,16]},"north":{"texture":"#steel","uv":[0,0,16,16]},"south":{"texture":"#steel","uv":[0,0,16,16]},"west":{"texture":"#steel","uv":[0,0,16,16]},"east":{"texture":"#steel","uv":[0,0,16,16]}}}
+  ]
+}

@@ -1,0 +1,280 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "facing": "north"
+      },
+      "apply": {
+        "model": "industrialoc:bar_gauge",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "sockets": "pair"
+      },
+      "apply": {
+        "model": "industrialoc:gauge_sockets_pair",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "sockets": "first"
+      },
+      "apply": {
+        "model": "industrialoc:gauge_sockets_first",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "sockets": "second"
+      },
+      "apply": {
+        "model": "industrialoc:gauge_sockets_second",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "sockets": "pair_high"
+      },
+      "apply": {
+        "model": "industrialoc:gauge_sockets_pair_high",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "sockets": "first_high"
+      },
+      "apply": {
+        "model": "industrialoc:gauge_sockets_first_high",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "sockets": "second_high"
+      },
+      "apply": {
+        "model": "industrialoc:gauge_sockets_second_high",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east"
+      },
+      "apply": {
+        "model": "industrialoc:bar_gauge",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "sockets": "pair"
+      },
+      "apply": {
+        "model": "industrialoc:gauge_sockets_pair",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "sockets": "first"
+      },
+      "apply": {
+        "model": "industrialoc:gauge_sockets_first",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "sockets": "second"
+      },
+      "apply": {
+        "model": "industrialoc:gauge_sockets_second",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "sockets": "pair_high"
+      },
+      "apply": {
+        "model": "industrialoc:gauge_sockets_pair_high",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "sockets": "first_high"
+      },
+      "apply": {
+        "model": "industrialoc:gauge_sockets_first_high",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "sockets": "second_high"
+      },
+      "apply": {
+        "model": "industrialoc:gauge_sockets_second_high",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south"
+      },
+      "apply": {
+        "model": "industrialoc:bar_gauge",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "sockets": "pair"
+      },
+      "apply": {
+        "model": "industrialoc:gauge_sockets_pair",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "sockets": "first"
+      },
+      "apply": {
+        "model": "industrialoc:gauge_sockets_first",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "sockets": "second"
+      },
+      "apply": {
+        "model": "industrialoc:gauge_sockets_second",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "sockets": "pair_high"
+      },
+      "apply": {
+        "model": "industrialoc:gauge_sockets_pair_high",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "sockets": "first_high"
+      },
+      "apply": {
+        "model": "industrialoc:gauge_sockets_first_high",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "sockets": "second_high"
+      },
+      "apply": {
+        "model": "industrialoc:gauge_sockets_second_high",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west"
+      },
+      "apply": {
+        "model": "industrialoc:bar_gauge",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "sockets": "pair"
+      },
+      "apply": {
+        "model": "industrialoc:gauge_sockets_pair",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "sockets": "first"
+      },
+      "apply": {
+        "model": "industrialoc:gauge_sockets_first",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "sockets": "second"
+      },
+      "apply": {
+        "model": "industrialoc:gauge_sockets_second",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "sockets": "pair_high"
+      },
+      "apply": {
+        "model": "industrialoc:gauge_sockets_pair_high",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "sockets": "first_high"
+      },
+      "apply": {
+        "model": "industrialoc:gauge_sockets_first_high",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "sockets": "second_high"
+      },
+      "apply": {
+        "model": "industrialoc:gauge_sockets_second_high",
+        "y": 270
+      }
+    }
+  ]
+}

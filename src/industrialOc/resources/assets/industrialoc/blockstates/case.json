@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "industrialoc:case",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "industrialoc:case",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "industrialoc:case",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "industrialoc:case",
+      "y": 270
+    }
+  }
+}

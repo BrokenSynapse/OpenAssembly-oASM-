@@ -1,0 +1,20 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "industrialoc:peripheral_adapter",
+   "y": 0
+  },
+  "facing=east": {
+   "model": "industrialoc:peripheral_adapter",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "industrialoc:peripheral_adapter",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "industrialoc:peripheral_adapter",
+   "y": 270
+  }
+ }
+}

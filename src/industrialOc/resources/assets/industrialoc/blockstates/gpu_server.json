@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "industrialoc:gpu_server",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "industrialoc:gpu_server",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "industrialoc:gpu_server",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "industrialoc:gpu_server",
+      "y": 270
+    }
+  }
+}

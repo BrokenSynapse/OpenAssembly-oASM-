@@ -1,0 +1,28 @@
+{
+  "parent": "industrialoc:block/satellite_relay_uplink",
+  "display": {
+    "gui": {
+      "rotation": [34, 155, 0],
+      "translation": [0, -0.15, 0],
+      "scale": [0.34, 0.34, 0.34]
+    },
+    "ground": {
+      "translation": [0, 2.5, 0],
+      "scale": [0.22, 0.22, 0.22]
+    },
+    "fixed": {
+      "rotation": [34, 155, 0],
+      "scale": [0.34, 0.34, 0.34]
+    },
+    "thirdperson_righthand": {
+      "rotation": [20, 140, 0],
+      "translation": [0, 2.5, 0],
+      "scale": [0.23, 0.23, 0.23]
+    },
+    "firstperson_righthand": {
+      "rotation": [18, 150, 0],
+      "translation": [0, 2, 0],
+      "scale": [0.27, 0.27, 0.27]
+    }
+  }
+}

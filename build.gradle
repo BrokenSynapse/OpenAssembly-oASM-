@@ -1,0 +1,61 @@
+buildscript {
+    repositories {
+        jcenter()
+        maven { name = "forge"; url = "http://files.minecraftforge.net/maven" }
+        maven { url = "https://maven.minecraftforge.net" }
+        mavenCentral()
+    }
+    dependencies { classpath 'net.minecraftforge.gradle:ForgeGradle:2.3-SNAPSHOT' }
+}
+apply plugin: 'net.minecraftforge.gradle.forge'
+
+group = 'dev.industrialoc'
+version = '1.0.0'
+archivesBaseName = 'OpenAssembly'
+
+repositories {
+    maven { name = 'CoFH Maven'; url = 'http://maven.covers1624.net' }
+    maven { name = 'JEI Maven.'; url = 'http://dvs1.progwml6.com/files/maven' }
+    maven { url = 'https://maven.blamejared.com' }
+}
+
+minecraft {
+    version = '1.12.2-14.23.5.2811'
+    mappings = 'snapshot_20171003'
+    runDir = 'run'
+    makeObfSourceJar = false
+}
+
+sourceSets {
+    powerApi
+    industrialOc
+}
+configurations.powerApiCompile.extendsFrom configurations.forgeGradleMc, configurations.forgeGradleMcDeps
+configurations.industrialOcCompile.extendsFrom configurations.forgeGradleMc, configurations.forgeGradleMcDeps
+
+dependencies {
+    industrialOcCompile sourceSets.powerApi.output
+    industrialOcCompile files(project.findProperty('industrialOcRuntimeJar') ?: 'libs/OpenComputers-MC1.12.2-1.8.9a+8ca336f.jar')
+    industrialOcCompile 'mezz.jei:jei_1.12.2:4.9.0.+'
+    industrialOcCompile 'cofh:RedstoneFlux:1.12-2.1.0.7:deobf'
+}
+
+compileIndustrialOcJava.enabled = false
+
+task openAssemblyJava25(type: Exec, dependsOn: [powerApiClasses, processIndustrialOcResources]) {
+    def manifest = file("$buildDir/openassembly-java25/compile-classpath.txt")
+    doFirst {
+        manifest.parentFile.mkdirs()
+        manifest.text = sourceSets.industrialOc.compileClasspath.asPath
+    }
+    commandLine 'python', 'build-openassembly-java25.py', manifest
+}
+
+task powerApiJar(type: Jar, dependsOn: powerApiClasses) {
+    baseName = 'Leviathan-Energy-API'
+    version = '1.12.2-1.0.0'
+    from sourceSets.powerApi.output
+}
+reobf {
+    powerApiJar { classpath = sourceSets.powerApi.compileClasspath }
+}
