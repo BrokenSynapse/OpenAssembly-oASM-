@@ -127,7 +127,7 @@ static void component(unsigned op,char *args){
 #include "cerberus_http.h"
 #include "cerberus_packages.h"
 extern char *cerberus_prompt_line(const char *, const char *, const char *);
-static const char *commands="fastfetch pwd cd ls cat head cp mv rm touch clear cls write echo components methods invoke uptime cpu find du sleep list address exit wget pastebin pkg upgrade grep bg fg help";
+static const char *commands="fastfetch pwd cd ls cat head cp mv rm touch clear cls write echo components methods invoke uptime cpu find du sleep list address exit wget pastebin apc pkg upgrade grep bg fg help";
 #include "cerberus_fetch.h"
 extern void cerberus_capture(char *);
 extern unsigned cerberus_captured(void);
@@ -137,7 +137,10 @@ static int execute(char *args,char *input){
         char *cmd=word(&args),name[102];
         if(!*cmd)continue;
         if(!strcmp(cmd,"fastfetch"))fastfetch(args);
-        else if(!strcmp(cmd,"help")){cerberus_print(commands);cerberus_print("\n");}
+        else if(!strcmp(cmd,"help")){
+            if(!strcmp(args,"apc"))apc_help();
+            else{cerberus_print(commands);cerberus_print("\nUse apc --help for package flags.\n");}
+        }
         else if(!strcmp(cmd,"pwd")){cerberus_print(cwd);cerberus_print("\n");}
         else if(!strcmp(cmd,"echo")){cerberus_print(args);cerberus_print("\n");}
         else if(!strcmp(cmd,"uptime")){number(ioc_powered_ticks()/20);cerberus_print(" s\n");}
@@ -171,7 +174,7 @@ static int execute(char *args,char *input){
                 cerberus_print("Upgrade refused or interrupted. Insert the matching disc and close other tasks.\n");
             }
         }
-        else if(!strcmp(cmd,"pkg"))package_command(args);
+        else if(!strcmp(cmd,"pkg")||!strcmp(cmd,"apc"))package_command(args,!strcmp(cmd,"apc"));
         else if(!strcmp(cmd,"wget")||!strcmp(cmd,"pastebin")){
             char url[256],*source=word(&args);
             int run=0;

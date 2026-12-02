@@ -14,13 +14,20 @@ def completions(prefix, mode, namespace):
     while start and (prefix[start-1].isalnum() or prefix[start-1] in "_./-"):
         start -= 1
     words = prefix[:start].split()
-    if mode == "shell" and words == ["pkg"]:
+    if words and words[-1] in ('"', "'"):
+        words.pop()
+    if mode == "shell" and words in (["pkg"], ["pip"]):
         word = prefix[start:]
-        return [name[len(word):] for name in ("install", "list", "refresh", "update") if name.startswith(word)]
-    if mode == "shell" and words in (["pkg", "install"], ["pkg", "update"]):
+        actions = ("install", "list", "refresh", "update") if words[0] == "pkg" else ("install", "list", "refresh", "--help", "-h")
+        return [name[len(word):] for name in actions if name.startswith(word) and name != word]
+    if mode == "shell" and words in (["pkg", "install"], ["pkg", "update"], ["pip", "install"],
+                                     ["pip", "install", "-U"], ["pip", "install", "--upgrade"]):
         from package_repo import packages
         word = prefix[start:]
-        return [name[len(word):] for name in sorted(packages or {}) if name.startswith(word)]
+        options = sorted(packages or {})
+        if words == ["pip", "install"]:
+            options += ["--upgrade", "-U"]
+        return [name[len(word):] for name in options if name.startswith(word) and name != word]
     if start == len(prefix):
         return []
     word = prefix[start:]

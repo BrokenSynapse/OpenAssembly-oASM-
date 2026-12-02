@@ -26,6 +26,9 @@ def run(cmd, args):
     elif cmd == "pkg":
         from package_repo import run as run_package
         run_package(args)
+    elif cmd == "pip":
+        from package_repo import pip
+        pip(args)
     elif cmd in ("rm", "mv"):
         if len(args) != (2 if cmd == "mv" else 1):
             raise ValueError("Usage: mv SOURCE DEST or rm FILE")

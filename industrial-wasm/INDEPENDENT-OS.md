@@ -42,6 +42,20 @@ Existing OS disks keep using `pkg refresh`, `pkg install NAME`, and
 `pkg update NAME`. Raw requests for other files are limited to the configured
 repository and ref. Leaving the setting blank uses the legacy Pastebin index.
 
+The stock shells also provide OS-specific package commands. Package names may
+be quoted. `help` lists the command, and `help apc`, `help spi`, or `help pip`
+shows its options on the corresponding OS.
+
+| OS | Install | Update | Refresh catalog | List catalog | Command help |
+| --- | --- | --- | --- | --- | --- |
+| Cerberus | `apc -i "NAME"` | `apc -u "NAME"` | `apc -r` | `apc -l` | `apc --help` |
+| Burmese | `pip install "NAME"` | `pip install --upgrade "NAME"` | `pip refresh` | `pip list` | `pip --help` |
+| Selene | `spi -a "NAME"` | `spi -u "NAME"` | `spi -r` | `spi -l` | `spi --help` |
+
+The three commands share the oASM package hub and use the existing `pkg`
+installation behavior. To add the new shell commands to an existing disk,
+insert the updated disc for that OS and run `upgrade` from its prompt.
+
 ## Build and verification
 
 Use the local WASI SDK and `pycdlib` to run `build-selene.py`,

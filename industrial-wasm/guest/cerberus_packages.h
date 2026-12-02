@@ -26,12 +26,34 @@ static int package_refresh(void){
     return 1;
 }
 
-static void package_command(char *args){
-    char *action=word(&args),*name=word(&args);
+static void apc_help(void){
+    cerberus_print("apc -i PACKAGE   Install a package\n"
+                   "apc -u PACKAGE   Update a package\n"
+                   "apc -r           Refresh the package catalog\n"
+                   "apc -l           List catalog packages\n"
+                   "apc -h, --help   Show this help\n");
+}
+
+static void package_command(char *args,int apc){
+    const char *argv[2];
+    int argc=arguments(args,argv,2);
+    const char *action=argc>0?argv[0]:"",*name=argc>1?argv[1]:"";
+    if(apc && (argc==0 || (argc==1 && (!strcmp(action,"-h")||!strcmp(action,"--help"))))){
+        apc_help();
+        return;
+    }
+    if(apc){
+        if(!strcmp(action,"-i"))action="install";
+        else if(!strcmp(action,"-u"))action="update";
+        else if(!strcmp(action,"-r"))action="refresh";
+        else if(!strcmp(action,"-l"))action="list";
+        else action="";
+    }
     int list=!strcmp(action,"list"), refresh=!strcmp(action,"refresh");
     int install=!strcmp(action,"install")||!strcmp(action,"update");
-    if(*args || ((list||refresh) && *name) || (install && !*name) || (!list&&!refresh&&!install)){
-        cerberus_print("pkg refresh | list | install NAME | update NAME\n");
+    if(((list||refresh) && argc!=1) || (install && (argc!=2 || !*name)) || (!list&&!refresh&&!install)){
+        if(apc)apc_help();
+        else cerberus_print("pkg refresh | list | install NAME | update NAME\n");
         return;
     }
     if((refresh||install||!package_ready) && !package_refresh())return;

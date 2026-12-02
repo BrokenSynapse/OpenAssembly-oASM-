@@ -4,6 +4,30 @@ from download import download, fetch_command
 packages = None
 
 
+def pip_help():
+    print("pip install PACKAGE               Install an oASM package")
+    print("pip install --upgrade PACKAGE     Update a package (-U also works)")
+    print("pip refresh                       Refresh the package catalog")
+    print("pip list                          List catalog packages")
+    print("pip -h, --help                    Show this help")
+
+
+def pip(args):
+    if len(args) == 2 and args[0] == "install" and not args[1].startswith("-"):
+        run(args)
+    elif len(args) == 3 and args[0] == "install":
+        flags = ("-U", "--upgrade")
+        if (args[1] in flags) != (args[2] in flags):
+            name = args[2] if args[1] in flags else args[1]
+            if not name.startswith("-"):
+                return run(["update", name])
+        pip_help()
+    elif args in (["refresh"], ["list"]):
+        run(args)
+    else:
+        pip_help()
+
+
 def run(args):
     global packages
     action = args[0] if args else ""

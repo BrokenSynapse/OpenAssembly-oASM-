@@ -5,6 +5,8 @@ import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Collection;
+import java.util.Base64;
+import java.util.HexFormat;
 import net.minecraft.init.Bootstrap;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
@@ -14,7 +16,7 @@ public final class IndependentGuestTest {
         return value instanceof byte[] ? new String((byte[]) value, StandardCharsets.US_ASCII) : (String) value;
     }
 
-    private static CaseWasm boot(ItemStack disk, String prompt, int memoryKiB) throws Exception {
+    private static CaseWasm boot(ItemStack disk, String prompt, int memoryKiB, String os) throws Exception {
         CaseWasm vm = new CaseWasm();
         vm.hardware = new PeripheralConsoleTest.Fixture() {
             public Map<String, PeripheralCalls.Endpoint> discover() {
@@ -24,15 +26,25 @@ public final class IndependentGuestTest {
             }
 
             private final PeripheralCalls.Endpoint internet = new PeripheralCalls.Endpoint() {
-                    private boolean sent;
+                    private String payload;
 
                     public String type() { return "internet"; }
-                    public Collection<String> methods() { return Arrays.asList("request", "iocStream"); }
+                    public Collection<String> methods() { return Arrays.asList("request", "repoIndex", "iocStream"); }
                     public Object[] call(String method, Object[] args) {
+                        if (method.equals("repoIndex")) {
+                            if (!os.equals(text(args[0]))) throw new AssertionError("Unexpected guest");
+                            payload = "demo\t1.0\tFixturePkg\n";
+                            return new Object[]{"stream-token"};
+                        }
                         if (method.equals("request")) {
-                            if (!"https://pastebin.com/raw/Fixture9".equals(text(args[0])))
-                                throw new AssertionError("Unexpected URL " + args[0]);
-                            sent = false;
+                            String url = text(args[0]);
+                            if (url.endsWith("/Fixture9")) payload = "pastebin fixture payload";
+                            else if (url.endsWith("/FixturePkg"))
+                                payload = os.equals("cerberus")
+                                        ? Base64.getEncoder().encodeToString(HexFormat.of().parseHex(
+                                            "0061736d010000000105016000017f030201000713010f696e647573747269616c5f6d61696e00000a0601040041000b"))
+                                        : "print('package fixture ran')";
+                            else throw new AssertionError("Unexpected URL " + url);
                             return new Object[]{"stream-token"};
                         }
                         if (!"stream-token".equals(text(args[0]))) throw new AssertionError("Unexpected stream");
@@ -40,9 +52,10 @@ public final class IndependentGuestTest {
                             case "finishConnect": return new Object[]{true};
                             case "response": return new Object[]{200L};
                             case "read":
-                                if (sent) return new Object[0];
-                                sent = true;
-                                return new Object[]{"pastebin fixture payload"};
+                                if (payload == null) return new Object[0];
+                                String current = payload;
+                                payload = null;
+                                return new Object[]{current};
                             case "close": return new Object[0];
                             default: throw new AssertionError(args[1]);
                         }
@@ -73,6 +86,20 @@ public final class IndependentGuestTest {
         throw new AssertionError("Missing output: " + output + "\n" + vm.terminal());
     }
 
+    private static void packageCommands(CaseWasm vm, String os, String prompt) throws Exception {
+        String manager = os.equals("cerberus") ? "apc" : os.equals("selene") ? "spi" : "pip";
+        String subHelp = manager.equals("pip") ? "pip refresh" : manager + " -r";
+        vm.paste("help\n");
+        awaitOutput(vm, manager, prompt);
+        vm.paste("help " + manager + "\n");
+        awaitOutput(vm, subHelp + " ", prompt);
+        vm.paste(manager + " --help\n");
+        awaitOutput(vm, manager + " --help", prompt);
+        vm.paste(manager + (os.equals("cerberus") ? " -i" : os.equals("selene") ? " -a" : " install") + " \"demo\"\n");
+        awaitOutput(vm, os.equals("cerberus") ? "Exit 0" : "package fixture ran", prompt);
+        System.out.println(os + " package help and quoted install passed");
+    }
+
     public static void main(String[] args) throws Exception {
         Bootstrap.register();
         String os = args[0];
@@ -87,8 +114,10 @@ public final class IndependentGuestTest {
         ItemStack disk = new ItemStack(new BootDrive());
         BootDrive.commit(disk, result.writes);
         long start = System.nanoTime();
-        CaseWasm vm = boot(disk, prompt, memoryKiB);
+        CaseWasm vm = boot(disk, prompt, memoryKiB, os);
         try {
+            packageCommands(vm, os, prompt);
+            if (args.length > 2 && args[2].equals("packages")) return;
             System.out.println(os + " booted in " + (System.nanoTime() - start) / 1_000_000 + " ms in fixture");
             NBTTagCompound state = new NBTTagCompound();
             vm.save(state);
@@ -119,7 +148,7 @@ public final class IndependentGuestTest {
         } finally {
             vm.detach();
         }
-        vm = boot(disk, prompt, memoryKiB);
+        vm = boot(disk, prompt, memoryKiB, os);
         try {
             vm.paste("cat proof\n");
             BurmeseStitchTest.waitFor(vm, "persisted\n" + prompt);

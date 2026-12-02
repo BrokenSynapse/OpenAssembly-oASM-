@@ -9,10 +9,10 @@ editor = None
 aliases = {}
 file_and_device_commands = (
     "components", "lshw", "address", "uptime", "echo", "cat", "head", "grep",
-    "rm", "mv", "wget", "pastebin", "pkg", "upgrade", "tree", "find", "du", "cp", "touch", "which", "list",
+    "rm", "mv", "wget", "pastebin", "pip", "pkg", "upgrade", "tree", "find", "du", "cp", "touch", "which", "list",
 )
 sys.burmese_commands = file_and_device_commands + (
-    "clear", "cls", "bg", "fg", "alias", "unalias", "set", "unset", "time", "source", "sleep",
+    "clear", "cls", "bg", "fg", "alias", "unalias", "set", "unset", "time", "source", "sleep", "help",
 )
 
 
@@ -55,7 +55,14 @@ def execute_simple(line):
         seen.add(command)
         replacement = aliases[command]
         command, *rest = [*replacement, *rest]
-    if command == "alias":
+    if command == "help":
+        if rest == ["pip"]:
+            from package_repo import pip_help
+            pip_help()
+        else:
+            print(" ".join(sorted({"cd", "pwd", "ls", "python", "exit", *sys.burmese_commands})))
+            print("Use pip --help for OpenAssembly packages.")
+    elif command == "alias":
         if not rest:
             for name, words in sorted(aliases.items()):
                 print(name, "=", " ".join(words))

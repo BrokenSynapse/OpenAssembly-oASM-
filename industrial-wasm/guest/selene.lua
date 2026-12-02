@@ -249,9 +249,11 @@ function commands.fastfetch(args)
     else say("") end
   end
 end
-function commands.help()
+function commands.help(args)
+  if args == "spi" then return commands.spi("--help") end
   say("fastfetch [--text]  files  cat FILE  write FILE TEXT  rm FILE  run FILE")
   say("devices  pastebin get ID FILE  pastebin run ID  exit")
+  say("spi -a PACKAGE  spi --help  pkg (compatibility)")
   say("Enter Lua expressions or statements directly. Use selene.components for hardware.")
   say("Tab completes names. Up/Down recall commands. Ctrl+D shuts down.")
 end
@@ -296,8 +298,19 @@ end
 commands.pastebin = fetch
 
 local packages = nil
+local function packageArguments(args)
+  local action, name = args:match("^(%S+)%s*(.-)%s*$")
+  if not action then return "", "" end
+  if name:sub(1, 1) == '"' or name:sub(1, 1) == "'" then
+    if #name < 2 or name:sub(-1) ~= name:sub(1, 1) then return "", "" end
+    name = name:sub(2, -2)
+  end
+  if name ~= "" and not name:match("^[%w_.-]+$") then return "", "" end
+  return action, name
+end
+
 function commands.pkg(args)
-  local action, name = args:match("^(%S+)%s*(%S*)%s*$")
+  local action, name = packageArguments(args)
   if (action == "refresh" or action == "list") and name == "" then
     if action == "refresh" or not packages then
       local rows = download("repoIndex", "selene", 65536)
@@ -324,14 +337,32 @@ function commands.pkg(args)
   end
 end
 
+local spiFlags = {["-a"]="install", ["-u"]="update", ["-r"]="refresh", ["-l"]="list"}
+function commands.spi(args)
+  local flag, name = packageArguments(args)
+  local action = spiFlags[flag]
+  if action and (name ~= "") == (flag == "-a" or flag == "-u") then
+    return commands.pkg(action .. (name ~= "" and " " .. name or ""))
+  end
+  say("spi -a PACKAGE   Install a package")
+  say("spi -u PACKAGE   Update a package")
+  say("spi -r           Refresh the package catalog")
+  say("spi -l           List catalog packages")
+  say("spi -h, --help   Show this help")
+end
+
 local keywords = {}
 for word in ("and break do else elseif end false for function goto if in local nil not or repeat return then true until while"):gmatch("%S+") do
   keywords[word] = true
 end
 local function completions(text)
   local prefix, stem = text:match("^(.-)([%w_.-]+)$")
+  local function packagePrefix(value)
+    return value:match("^pkg%s+install%s+[\"']?$") or value:match("^pkg%s+update%s+[\"']?$")
+      or value:match("^spi%s+-[au]%s+[\"']?$")
+  end
   if not stem then
-    if text:match("^pkg%s+$") or text:match("^pkg%s+install%s+$") or text:match("^pkg%s+update%s+$") then prefix, stem = text, ""
+    if text:match("^pkg%s+$") or text:match("^spi%s+$") or packagePrefix(text) then prefix, stem = text, ""
     else return {} end
   end
   local seen, matches = {}, {}
@@ -343,7 +374,8 @@ local function completions(text)
       end
     end
   end
-  if prefix:match("^pkg%s+install%s+$") or prefix:match("^pkg%s+update%s+$") then scan(packages or {})
+  if packagePrefix(prefix) then scan(packages or {})
+  elseif prefix:match("^spi%s+$") then scan({["-a"]=true,["-u"]=true,["-r"]=true,["-l"]=true,["-h"]=true,["--help"]=true})
   elseif prefix:match("^pkg%s+$") then scan({install=true, list=true, refresh=true, update=true})
   elseif prefix == "" then scan(commands); scan(keywords); scan(env); scan(_G)
   else scan(entries) end
