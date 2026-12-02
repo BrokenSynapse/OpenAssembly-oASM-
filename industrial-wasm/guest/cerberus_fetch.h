@@ -38,7 +38,7 @@ static void fetch_row(unsigned *n,const char *label,const char *value,int inline
     }
     ++*n;
     char prefix[81];
-    snprintf(prefix,sizeof(prefix),"%*s  %-*s ",40-(int)length,"",!strcmp(label,"CPU:") && strlen(value)>24?4:13,label);
+    snprintf(prefix,sizeof(prefix),"%*s %-13s ",40-(int)length,"",label);
     cerberus_ink(0xef6c76);cerberus_print(prefix);
     cerberus_ink(0xffead5);cerberus_print(value);cerberus_print("\n");
 }

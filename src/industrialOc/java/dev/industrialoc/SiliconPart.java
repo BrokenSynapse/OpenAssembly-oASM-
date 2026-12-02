@@ -19,6 +19,10 @@ final class SiliconPart extends Item {
             lines.add("3 GPU or expansion slots + 2 expansion-only slots | 8 drives");
         }else if(this==IndustrialOC.PSY){
             lines.add("200 MHz (100 MHz x 2.0) | 8 cores / 32 threads | SMT4");
+        }else if(this==IndustrialOC.TIMAX){
+            lines.add("266 MHz (133 MHz x 2.0) | 2 cores / 4 threads | SMT2");
+        }else if(this==IndustrialOC.BITMAX){
+            lines.add("297 MHz (66 MHz x 4.5) | 1 core / 1 thread");
         }
     }
     static int bin(ItemStack stack) {
