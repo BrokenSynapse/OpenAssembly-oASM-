@@ -35,7 +35,7 @@ configurations.industrialOcCompile.extendsFrom configurations.forgeGradleMc, con
 
 dependencies {
     industrialOcCompile sourceSets.powerApi.output
-    industrialOcCompile files(project.findProperty('industrialOcRuntimeJar') ?: 'libs/OpenComputers-MC1.12.2-1.8.9a+8ca336f.jar')
+    industrialOcCompile files(project.hasProperty('industrialOcRuntimeJar') ? project.property('industrialOcRuntimeJar') : 'libs/OpenComputers-MC1.12.2-1.8.9a+8ca336f.jar')
     industrialOcCompile 'mezz.jei:jei_1.12.2:4.9.0.+'
     industrialOcCompile 'cofh:RedstoneFlux:1.12-2.1.0.7:deobf'
 }
