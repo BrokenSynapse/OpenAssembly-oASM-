@@ -15,7 +15,13 @@
         "file": "installers/dc-oasm/burmese.py",
         "launch": "python /home/dc18c.py"
       }
-    }
+    },
+    "apc": [
+      {
+        "version": "18.0",
+        "file": "native/dc-oasm/18.0.apc"
+      }
+    ]
   },
   "pm-oasm": {
     "name": "Power Monitor for oASM",
@@ -33,7 +39,13 @@
         "file": "installers/pm-oasm/burmese.py",
         "launch": "python pm.py"
       }
-    }
+    },
+    "apc": [
+      {
+        "version": "1.0",
+        "file": "native/pm-oasm/1.0.apc"
+      }
+    ]
   },
   "notepad--": {
     "name": "Notepad--",
@@ -51,7 +63,13 @@
         "file": "installers/notepad--/burmese.py",
         "launch": "python notepad.py"
       }
-    }
+    },
+    "apc": [
+      {
+        "version": "1.0",
+        "file": "native/notepad--/1.0.apc"
+      }
+    ]
   },
   "gauge-demo": {
     "name": "Cerberus gauge demo",
@@ -61,6 +79,12 @@
         "file": "installers/gauge-demo/cerberus.wasm",
         "launch": "/home/gauge-demo.wasm"
       }
-    }
+    },
+    "apc": [
+      {
+        "version": "1.0",
+        "file": "native/gauge-demo/1.0.apc"
+      }
+    ]
   }
 }

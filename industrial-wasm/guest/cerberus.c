@@ -126,8 +126,10 @@ static void component(unsigned op,char *args){
 }
 #include "cerberus_http.h"
 #include "cerberus_packages.h"
+#include "cerberus_apc.h"
+#include "cerberus_utilities.h"
 extern char *cerberus_prompt_line(const char *, const char *, const char *);
-static const char *commands="fastfetch pwd cd ls cat head cp mv rm touch clear cls write echo components methods invoke uptime cpu find du sleep list address exit wget pastebin apc pkg upgrade grep bg fg help";
+static const char *commands="fastfetch pwd cd ls cat head cp mv rm touch clear cls write echo components methods invoke uptime cpu lscpu lspci lsmem lsblk taskset ip hexdump find du sleep list address exit wget pastebin apc pkg upgrade grep bg fg help";
 #include "cerberus_fetch.h"
 extern void cerberus_capture(char *);
 extern unsigned cerberus_captured(void);
@@ -139,7 +141,9 @@ static int execute(char *args,char *input){
         if(!strcmp(cmd,"fastfetch"))fastfetch(args);
         else if(!strcmp(cmd,"help")){
             if(!strcmp(args,"apc"))apc_help();
-            else{cerberus_print(commands);cerberus_print("\nUse apc --help for package flags.\n");}
+            else if(!help_utility(args)){
+                cerberus_print(commands);cerberus_print("\nUse help COMMAND or COMMAND --help for APC and system utility usage.\n");
+            }
         }
         else if(!strcmp(cmd,"pwd")){cerberus_print(cwd);cerberus_print("\n");}
         else if(!strcmp(cmd,"echo")){cerberus_print(args);cerberus_print("\n");}
@@ -174,7 +178,9 @@ static int execute(char *args,char *input){
                 cerberus_print("Upgrade refused or interrupted. Insert the matching disc and close other tasks.\n");
             }
         }
-        else if(!strcmp(cmd,"pkg")||!strcmp(cmd,"apc"))package_command(args,!strcmp(cmd,"apc"));
+        else if(!strcmp(cmd,"pkg"))package_command(args);
+        else if(!strcmp(cmd,"apc"))apc_command(args);
+        else if(utility(cmd,args)){}
         else if(!strcmp(cmd,"wget")||!strcmp(cmd,"pastebin")){
             char url[256],*source=word(&args);
             int run=0;
@@ -349,21 +355,28 @@ static int pipeline(char *line){
 }
 unsigned industrial_main(void){
     ioc_banner("Cerberus | native wasm32 shell","Type help to list available commands.");
+    unsigned catalog_size=0;
+    unsigned char *catalog=apc_read(APC_INDEX,65535,&catalog_size);
+    if(catalog){apc_completions(catalog,catalog_size);free(catalog);}
     for(;;){
         char prompt[110];
         snprintf(prompt,sizeof(prompt),"%s # ",cwd);
         char *args=cerberus_prompt_line(prompt,commands,package_names);
         if(!args)return 0;
-        if(!strncmp(args,"bg ",3)||!strncmp(args,"fg ",3)){
-            char *command=args+3;
+        int affinity_command=!strncmp(args,"taskset -c ",11);
+        if(affinity_command||!strncmp(args,"bg ",3)||!strncmp(args,"fg ",3)){
+            char *command=args+(affinity_command?11:3);
             int lane=-1;
-            if(!strncmp(command,"-j ",3)){
+            if(affinity_command){
+                lane=affinity(word(&command));
+                if(lane<0||!*command){help_utility("taskset");continue;}
+            }else if(!strncmp(command,"-j ",3)){
                 command+=3;char *end;
                 long n=strtol(command,&end,10);
                 if(end==command||*end!=' '||!end[1]||n<0||n>65535){cerberus_print("Usage: bg|fg [-j CPU] COMMAND\n");continue;}
                 lane=(int)n;command=end+1;
             }
-            int id=ioc_task_fork(*args=='f',lane);
+            int id=ioc_task_fork(affinity_command||*args=='f',lane);
             if(id<0)cerberus_print("Task unavailable\n");
             else if(id==0){pipeline(command);ioc_request(8,45,0,0);return 0;}
             else{cerberus_print("Task ");number(id);cerberus_print("\n");}

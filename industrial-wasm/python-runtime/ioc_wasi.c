@@ -403,6 +403,16 @@ int cerberus_file(const char *path){
     Handle h;
     return !lookup(path,strlen(path),&h) && h.kind==4;
 }
+int cerberus_next_file(const char *prefix,const char *after,char out[100]){
+    if(!index_disk())return 0;
+    unsigned length=strlen(prefix),i=lower_bound_path(*after?after:prefix);
+    for(;i<file_count;i++){
+        const char *name=files[sorted_files[i]].path;
+        if(strncmp(name,prefix,length))return 0;
+        if(strcmp(name,after)>0){strcpy(out,name);return 1;}
+    }
+    return 0;
+}
 int cerberus_read(const char *path,unsigned at,unsigned char *buffer,unsigned capacity){
     Handle h;
     if(lookup(path,strlen(path),&h)||h.kind!=4)return -1;

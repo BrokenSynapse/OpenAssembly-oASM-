@@ -26,11 +26,15 @@ public final class IndependentGuestTest {
             }
 
             private final PeripheralCalls.Endpoint internet = new PeripheralCalls.Endpoint() {
-                    private String payload;
+                    private Object payload;
 
                     public String type() { return "internet"; }
-                    public Collection<String> methods() { return Arrays.asList("request", "repoIndex", "iocStream"); }
+                    public Collection<String> methods() { return Arrays.asList("request", "repoIndex", "apcIndex", "iocStream"); }
                     public Object[] call(String method, Object[] args) {
+                        if (method.equals("apcIndex")) {
+                            payload = "demo\t1.0\thttps://raw.githubusercontent.com/test/test/main/demo.apc\n";
+                            return new Object[]{"stream-token"};
+                        }
                         if (method.equals("repoIndex")) {
                             if (!os.equals(text(args[0]))) throw new AssertionError("Unexpected guest");
                             payload = "demo\t1.0\tFixturePkg\n";
@@ -39,6 +43,13 @@ public final class IndependentGuestTest {
                         if (method.equals("request")) {
                             String url = text(args[0]);
                             if (url.endsWith("/Fixture9")) payload = "pastebin fixture payload";
+                            else if (url.endsWith("/demo.apc")) {
+                                byte[] header = "APC1\ndemo\n1.0\nhome/demo.wasm\n\nhome/demo.cfg\n".getBytes(StandardCharsets.US_ASCII);
+                                byte[] code = HexFormat.of().parseHex("0061736d010000000105016000017f030201000713010f696e647573747269616c5f6d61696e00000a0601040041000b");
+                                byte[] bundle = Arrays.copyOf(header, header.length + code.length);
+                                System.arraycopy(code, 0, bundle, header.length, code.length);
+                                payload = bundle;
+                            }
                             else if (url.endsWith("/FixturePkg"))
                                 payload = os.equals("cerberus")
                                         ? Base64.getEncoder().encodeToString(HexFormat.of().parseHex(
@@ -53,7 +64,7 @@ public final class IndependentGuestTest {
                             case "response": return new Object[]{200L};
                             case "read":
                                 if (payload == null) return new Object[0];
-                                String current = payload;
+                                Object current = payload;
                                 payload = null;
                                 return new Object[]{current};
                             case "close": return new Object[0];
@@ -88,15 +99,42 @@ public final class IndependentGuestTest {
 
     private static void packageCommands(CaseWasm vm, String os, String prompt) throws Exception {
         String manager = os.equals("cerberus") ? "apc" : os.equals("selene") ? "spi" : "pip";
-        String subHelp = manager.equals("pip") ? "pip refresh" : manager + " -r";
+        String subHelp = manager.equals("pip") ? "pip refresh" : manager + (manager.equals("apc") ? " -rm" : " -r");
         vm.paste("help\n");
         awaitOutput(vm, manager, prompt);
         vm.paste("help " + manager + "\n");
         awaitOutput(vm, subHelp + " ", prompt);
         vm.paste(manager + " --help\n");
         awaitOutput(vm, manager + " --help", prompt);
-        vm.paste(manager + (os.equals("cerberus") ? " -i" : os.equals("selene") ? " -a" : " install") + " \"demo\"\n");
-        awaitOutput(vm, os.equals("cerberus") ? "Exit 0" : "package fixture ran", prompt);
+        if (os.equals("cerberus")) {
+            vm.paste("apc -dk demo@1.0\n");
+            awaitOutput(vm, "Cached /home/.apc-cache-demo@1.0.apc", prompt);
+            vm.paste("apc -iv \"demo@1.0\"\n");
+            awaitOutput(vm, "Installed demo@1.0", prompt);
+            vm.paste("apc -q demo\n");
+            awaitOutput(vm, "demo@1.0 /home/demo.wasm", prompt);
+            vm.paste("hexdump -C demo.wasm\n");
+            awaitOutput(vm, "00 61 73 6d 01 00", prompt);
+            vm.paste("lscpu -v\n");
+            awaitOutput(vm, "Guest architecture: wasm32", prompt);
+            vm.paste("lspci -t\n");
+            awaitOutput(vm, "Guest peripheral bus", prompt);
+            vm.paste("lsmem -c\n");
+            awaitOutput(vm, "Memory channel topology", prompt);
+            vm.paste("lsblk -a\n");
+            awaitOutput(vm, "Optical  0 bytes", prompt);
+            vm.paste("ip link show\n");
+            awaitOutput(vm, "sir0: UP  test-internet", prompt);
+            vm.paste("apc -ifv ./.apc-cache-demo@1.0.apc\n");
+            awaitOutput(vm, "Writing /home/demo.wasm\nInstalled demo@1.0", prompt);
+            vm.paste("apc -rma demo\n");
+            awaitOutput(vm, "Package removed.", prompt);
+            vm.paste("apc -c\n");
+            awaitOutput(vm, "Download cache cleared.", prompt);
+        } else {
+            vm.paste(manager + (os.equals("selene") ? " -a" : " install") + " \"demo\"\n");
+            awaitOutput(vm, "package fixture ran", prompt);
+        }
         System.out.println(os + " package help and quoted install passed");
     }
 

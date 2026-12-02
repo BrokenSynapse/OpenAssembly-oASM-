@@ -55,13 +55,14 @@ final class RelayInternet {
         if (relay == null || !enabled()) return;
         devices.put(relay.id.toString(), new PeripheralCalls.Endpoint() {
             public String type() { return "internet"; }
-            public Collection<String> methods() { return List.of("request", "iocStream", "isHttpEnabled", "repoIndex"); }
+            public Collection<String> methods() { return List.of("request", "iocStream", "isHttpEnabled", "repoIndex", "apcIndex"); }
             public Object[] call(String method, Object[] args) throws Exception {
                 PatchLinks.End current = route.get();
                 if (current == null || !current.same(relay) || !enabled()) return error("Satellite Internet Relay unavailable");
                 return switch (method) {
                     case "request" -> request(current, args);
                     case "repoIndex" -> repoIndex(current, args);
+                    case "apcIndex" -> apcIndex(current, args);
                     case "iocStream" -> operate(current, args);
                     case "isHttpEnabled" -> new Object[]{true};
                     default -> error("Unsupported Satellite Internet Relay operation");
@@ -156,6 +157,51 @@ final class RelayInternet {
         });
     }
 
+    private Object[] apcIndex(PatchLinks.End relay, Object[] args) throws IOException {
+        if (args.length != 1 || !string(args[0]).equals("cerberus")) return error("APC requires Cerberus");
+        URI index = configuredIndex;
+        if (index == null) return error("APC requires a GitHub package index");
+        return submit(relay, () -> {
+            Reply response = fetch(index);
+            return response.status == 200 ? new Reply(200, apcEntries(response.body, index)) : response;
+        });
+    }
+
+    static byte[] apcEntries(byte[] body, URI index) throws IOException {
+        if (body.length > 65536) throw new IOException("Package index too large");
+        StringBuilder rows = new StringBuilder();
+        Set<String> seen = new HashSet<>();
+        try {
+            JsonObject catalog = new JsonParser().parse(new String(body, StandardCharsets.UTF_8)).getAsJsonObject();
+            for (var item : catalog.entrySet()) {
+                String name = item.getKey();
+                if (!name.matches("[a-z0-9][a-z0-9_.-]{0,39}")) throw new IOException("Invalid package name");
+                JsonArray versions = item.getValue().getAsJsonObject().getAsJsonArray("apc");
+                if (versions == null) continue;
+                for (JsonElement element : versions) {
+                    JsonObject release = element.getAsJsonObject();
+                    String version = release.get("version").getAsString();
+                    if (!version.matches("[0-9]{1,6}(\\.[0-9]{1,6}){0,3}") || seen.size() == 128
+                            || !seen.add(name + "@" + version)) throw new IOException("Invalid APC release");
+                    URI bundle = githubFile(index, release.get("file").getAsString(), ".apc");
+                    rows.append(name).append('\t').append(version).append('\t').append(bundle).append('\n');
+                }
+            }
+        } catch (RuntimeException invalid) {
+            throw new IOException("Invalid APC package index", invalid);
+        }
+        return rows.toString().getBytes(StandardCharsets.US_ASCII);
+    }
+
+    private static URI githubFile(URI index, String file, String extension) throws IOException {
+        if (!file.matches("[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)*") || !file.endsWith(extension))
+            throw new IOException("Invalid GitHub installer file");
+        for (String part : file.split("/")) {
+            if (part.equals(".") || part.equals("..")) throw new IOException("Invalid GitHub installer path");
+        }
+        return githubUri(index.resolve(file).toString());
+    }
+
     static byte[] packageEntries(byte[] body, String guest) throws IOException {
         return packageEntries(body, guest, null, null);
     }
@@ -183,12 +229,7 @@ final class RelayInternet {
                 } else {
                     String file = installer.get("file").getAsString();
                     String extension = switch (guest) { case "cerberus" -> ".wasm"; case "selene" -> ".lua"; default -> ".py"; };
-                    if (!file.matches("[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)*") || !file.endsWith(extension))
-                        throw new IOException("Invalid GitHub installer file");
-                    for (String part : file.split("/")) {
-                        if (part.equals(".") || part.equals("..")) throw new IOException("Invalid GitHub installer path");
-                    }
-                    URI binary = githubUri(indexUri.resolve(file).toString());
+                    URI binary = githubFile(indexUri, file, extension);
                     id = PACKAGE_PREFIX + UUID.nameUUIDFromBytes((guest + "\n" + binary)
                             .getBytes(StandardCharsets.UTF_8)).toString().replace("-", "");
                     routes.put(id, new Installer(binary, guest.equals("cerberus")));

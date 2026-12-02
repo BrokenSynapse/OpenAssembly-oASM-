@@ -7,3 +7,9 @@ Set `network.githubPackageIndex` in the OpenAssembly server configuration to the
 From a computer with a working Satellite Internet Relay connection, run `pkg refresh`, then `pkg install <package>` or `pkg update <package>`. Launch commands for each OS are listed in the index.
 
 Cerberus installers are WebAssembly binaries. Selene and Burmese installers are Lua and Python files. Use a GitHub branch for a rolling feed or a commit SHA for a fixed snapshot.
+
+## Cerberus Advanced Package Controller
+
+Run `apc -y` to synchronize the GitHub catalog, `apc -li` to list releases, and `apc -i dc18` to install DC18. If an earlier installer already put the executable on disk, use `apc -if dc18` to replace it and bring it under APC management. `apc --help` lists the other flags.
+
+An APC bundle starts with the ASCII line `APC1`, followed by five LF-terminated lines for package ID, version, executable path, comma-separated dependencies, and optional configuration path. The raw WebAssembly bytes follow immediately. Paths are relative to the disk root, with the executable and optional configuration under `home/`. Dependencies can specify an exact `@version`. Releases in the index use the `apc` array with one `version` and relative `file` per bundle. Keep `native/` next to the index.

@@ -23,14 +23,17 @@ char *cerberus_prompt_line(const char *prompt,const char *commands,const char *p
         const char *match=NULL;
         unsigned extra=0,stem=cycling?cycleStem:len,count=0;
         const char *choices=NULL;
-        unsigned start=!strncmp(line,"pkg install ",12)?12:!strncmp(line,"pkg update ",11)?11:
-                       (!strncmp(line,"apc -i ",7)||!strncmp(line,"apc -u ",7))?7:0;
+        unsigned start=!strncmp(line,"pkg install ",12)?12:!strncmp(line,"pkg update ",11)?11:0;
+        if(!strncmp(line,"apc -",5)){
+            const char *end=strchr(line+5,' ');
+            if(end&&strspn(line+5,"ivfnusrmaqdk")==(size_t)(end-line-5))start=end-line+1;
+        }
         if(pos==len && start){
             if(line[start]=='"'||line[start]=='\'')start++;
             choices=packages;
         }
         else if(pos==len && !strncmp(line,"apc ",4) && !strchr(line+4,' ')){
-            start=4;choices="-i -u -r -l -h --help";
+            start=4;choices="-i -iv -if -in -rm -rma -s -q -dk -y -yu -c -li -h --help";
         }
         else if(pos==len && !strncmp(line,"pkg ",4) && !strchr(line+4,' ')){
             start=4;choices="install list refresh update";
