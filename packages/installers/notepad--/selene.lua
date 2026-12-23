@@ -1,18 +1,22 @@
--- Notepad-- installer for Selene
-local program = [=[
--- Runtime services for the original DC18 Lua controller.
+local program = [==[
+-- Notepad-- editor and oASM console adapter shared by all three guests.
 local function dashboard(physical, readFile, writeFile, args, programPath)
   local screen, keyboard = "ioc-screen", "ioc-keyboard"
   local native = type(console_cells)=="function"
   local resolution = native and console(38,1) or 0
+  if native and resolution==0 then console(38,0) end
   local W,H=resolution>0 and resolution>>16 or 80,resolution>0 and resolution&65535 or 25
   local fg,bg=0xffffff,0
   local frame={}
+  local displayed={}
   local function flushDisplay()
     if not native then return end
     local packets={}
     for cell, record in pairs(frame) do
-      packets[#packets+1]=record
+      if displayed[cell]~=record then
+        displayed[cell]=record
+        packets[#packets+1]=record
+      end
       if #packets==1000 then
         assert(console_cells(table.concat(packets)),"Console batch rejected")
         packets={}
@@ -68,6 +72,7 @@ local function dashboard(physical, readFile, writeFile, args, programPath)
   end
   function terminal.copy(x,y,w,h,dx,dy)
     flushDisplay()
+    displayed={}
     return console(7,rect(x,y,w,h),(dx&255)|((dy&255)<<8))==1
   end
   local term = {
@@ -91,8 +96,8 @@ local function dashboard(physical, readFile, writeFile, args, programPath)
     cursorX,cursorY=1,cursorY+1
   end
 
-  local function getSignal()
-    local code = console(17,0)
+  local function getSignal(wait)
+    local code = console(17,wait and 1 or 0)
     if code & 0x10000000 ~= 0 then
       local kind=({"touch","drag","drop","scroll"})[(code>>16&3)+1]
       local button=code>>18&7
@@ -111,6 +116,12 @@ local function dashboard(physical, readFile, writeFile, args, programPath)
   end
   local function pull(timeout, filter)
     flushDisplay()
+    if timeout==nil and not filter then
+      repeat
+        local name,address,a,b,c,player=getSignal(true)
+        if name then return name,address,a,b,c,player end
+      until false
+    end
     if timeout==0 then
       local signal=table.pack(getSignal())
       if not filter or signal[1]==filter then return table.unpack(signal,1,signal.n) end
@@ -244,7 +255,7 @@ local function dashboard(physical, readFile, writeFile, args, programPath)
   console(12,-1)
   console(14,fg,bg)
   term.clear()
-  local path=programPath or "/home/dc18.lua"
+  local path=programPath or "/home/notepad.lua"
   local program=assert(readFile(path),"Missing "..path)
   local ok,result=pcall(assert(load(program,"@"..path,"t",env)),table.unpack(args))
   if native then console(38,0) end
@@ -352,18 +363,18 @@ local function lineColors(text, lang, n)
 end
 local topMenus={{15,"File"},{23,"Edit"},{31,"View"},{39,"Encoding"},{51,"Language"},{63,"Settings"}}
 local showNumbers, highlightLine = true, true
-local function foldEnd(d,n)
+local function foldEnd(d,n,markerOnly)
   local line=d.lines[n]
   if not line or line:match("^%s*$") then return end
   local depth=#line:match("^%s*")
   local i=n+1
   while d.lines[i] and d.lines[i]:match("^%s*$") do i=i+1 end
   if not d.lines[i] or #d.lines[i]:match("^%s*")<=depth then return end
+  if markerOnly then return true end
   while d.lines[i] and (d.lines[i]:match("^%s*$") or #d.lines[i]:match("^%s*")>depth) do i=i+1 end
   return i-1
 end
-local function draw()
-  local d=docs[active]
+local function drawHeader(d)
   lineFill(1,C.head);paint(2,1,"Notepad--",C.accent,C.head)
   for _,item in ipairs(topMenus) do
     paint(item[1],1," "..item[2].." ",menu==item[2] and C.accent or C.fg,menu==item[2] and C.tab or C.head)
@@ -377,39 +388,39 @@ local function draw()
     paint(x,2,title,n==active and C.accent or C.muted,bg)
     tabs[#tabs+1]={x,x+width(title)-1,n};x=x+width(title)+1
   end
+end
+local function draw()
+  local d=docs[active]
+  local old=previousView
+  if not old or old.overlay or menu or old.doc~=d or old.tabs~=#docs or
+      old.dirty~=dirty(d) or old.label~=d.label then drawHeader(d) end
   local n=d.top
   local rows={}
   for y=3,H-2 do
     rows[y]=n
     n=(d.folds[n] or n)+1
   end
-  local old=previousView
-  local shift
-  if old and old.doc==d and old.revision==d.revision and old.left==d.left
-      and old.lang==d.lang and old.numbers==showNumbers and old.highlight==highlightLine
-      and old.x==d.x and old.y==d.y and not old.overlay and not menu and not languageMenu
-      and old.rows[3]~=rows[3] then
-    for row=4,H-2 do
-      if old.rows[row]==rows[3] then shift=3-row;break end
-      if rows[row]==old.rows[3] then shift=row-3;break end
-    end
-    if shift and not term.copy(1,math.max(3,3-shift),W,H-4-math.abs(shift),0,shift) then
-      shift=nil
-    end
-  end
+  local reuse=old and old.doc==d and old.left==d.left and old.lang==d.lang
+    and old.numbers==showNumbers and old.highlight==highlightLine
+    and not old.overlay and not menu and not languageMenu
   visibleRows=rows
-  previousView={doc=d,revision=d.revision,left=d.left,lang=d.lang,numbers=showNumbers,
-    highlight=highlightLine,x=d.x,y=d.y,overlay=menu or languageMenu,rows=rows}
+  previousView={doc=d,tabs=#docs,dirty=dirty(d),label=d.label,left=d.left,lang=d.lang,numbers=showNumbers,
+    highlight=highlightLine,x=d.x,y=d.y,overlay=menu or languageMenu,rows=rows,lines={},folds={}}
   for y=3,H-2 do
     local n=rows[y]
-    if shift and old.rows[y-shift]==n then goto nextRow end
+    previousView.lines[y]=d.lines[n]
+    local marker=d.folds[n] and "+" or (foldEnd(d,n,true) and "-")
+    previousView.folds[y]=marker
+    if reuse and old.rows[y]==n and old.lines[y]==d.lines[n] and old.folds[y]==marker
+        and n~=old.y and n~=d.y then
+      goto nextRow
+    end
     do
     local text=d.lines[n]
     local bg=n==d.y and highlightLine and C.row or C.paper
     lineFill(y,bg);paint(1,y,text and showNumbers and string.format("%5d ",n) or "      ",C.muted,C.gutter)
     if text then
-      local folded=d.folds[n]
-      if folded or foldEnd(d,n) then paint(6,y,folded and "+" or "-",C.accent,C.gutter) end
+      if marker then paint(6,y,marker,C.accent,C.gutter) end
       local ink=lineColors(text,d.lang,n)
       local byte=at(text,d.left)
       local x=7
@@ -430,11 +441,22 @@ local function draw()
     end
     ::nextRow::
   end
-  lineFill(H-1,C.bar)
-  paint(2,H-1,dialog and (dialog.label..": "..dialog.input.."_") or (notice or "F2 New   F3 Open   F4 Save   Ctrl+F Find   F11 Find next"),C.accent,C.bar)
-  lineFill(H,C.head)
-  paint(2,H,string.format("%s  |  %d lines  |  Ln %d, Col %d  |  %s  |  %s",
-    d.lang,#d.lines,d.y,d.x,d.crlf and "CRLF" or "LF",dirty(d) and "Modified" or "Saved"),C.fg,C.head)
+  local hint=dialog and (dialog.label..": "..dialog.input.."_") or (notice or "F2 New   F3 Open   F4 Save   Ctrl+F Find   F11 Find next")
+  previousView.hint=hint
+  if not old or old.hint~=hint or old.overlay then
+    lineFill(H-1,C.bar)
+    paint(2,H-1,hint,C.accent,C.bar)
+  end
+  local status=string.format("%s  |  %d lines  |  Ln %d, Col %d  |  %s  |  %s",
+    d.lang,#d.lines,d.y,d.x,d.crlf and "CRLF" or "LF",dirty(d) and "Modified" or "Saved")
+  previousView.status=status
+  if not old or old.status~=status then
+    if not old then lineFill(H,C.head) end
+    local prior=old and old.status or ""
+    local start=1
+    while start<=#status and status:byte(start)==prior:byte(start) do start=start+1 end
+    paint(1+start,H,status:sub(start)..(" "):rep(math.max(0,#prior-#status)),C.fg,C.head)
+  end
   if languageMenu then
     for n,label in ipairs(languages) do
       paint(2,n+2,(" %-15s "):format(label),n==languageMenu and C.gutter or C.fg,n==languageMenu and C.accent or C.bar)
@@ -584,10 +606,17 @@ local function openMenu(name,d)
   }
   menuItems=all[name]
 end
-local redraw=true
+local redraw,burst=true,0
 while true do
-  if redraw then draw();redraw=false end
-  local name,_,a,b,direction=event.pull(0.20)
+  -- Coalesce queued keys, but never wait for a timer before painting a single key.
+  local name,_,a,b,direction
+  if burst>0 and burst<16 then name,_,a,b,direction=event.pull(0) end
+  if not name then
+    if redraw then draw();redraw=false end
+    burst=0
+    name,_,a,b,direction=event.pull()
+  end
+  burst=burst+1
   local d=docs[active]
   if name=="key_down" then
     redraw=true
@@ -658,10 +687,12 @@ local function readFile(path)
   if ok then return text end
 end
 local function writeFile(path,text) return selene.write(path:gsub("^/home/",""),text) end
-local ok, reason = pcall(dashboard,selene.components,readFile,writeFile,{...},"/home/notepad.lua")
-selene.clear()
+local ok, reason = pcall(dashboard,selene and selene.components or {},
+  function(path) return sources[path] or (dashboard_read or readFile)(path) end,
+  dashboard_write or writeFile,{...},"/home/notepad.lua")
+if selene then selene.clear() end
 if not ok then error(reason,0) end
-]=]
+]==]
 local ok, old = pcall(selene.read, "notepad.lua")
 if not ok or old ~= program then selene.write("notepad.lua", program) end
-print("Installed Notepad--. Run: run notepad.lua")
+print("Installed Notepad-- 1.1. Run: run notepad.lua")

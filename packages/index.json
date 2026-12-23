@@ -73,7 +73,7 @@
   },
   "notepad--": {
     "name": "Notepad--",
-    "version": "1.0",
+    "version": "1.1",
     "installers": {
       "cerberus": {
         "file": "installers/notepad--/cerberus.wasm",
@@ -92,6 +92,10 @@
       {
         "version": "1.0",
         "file": "native/notepad--/1.0.apc"
+      },
+      {
+        "version": "1.1",
+        "file": "native/notepad--/1.1.apc"
       }
     ]
   },

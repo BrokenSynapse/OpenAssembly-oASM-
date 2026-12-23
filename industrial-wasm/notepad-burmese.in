@@ -1,0 +1,31 @@
+from base64 import b64decode
+from os.path import exists
+from _ioc import install_file, move_file
+
+def replace(path, contents):
+    if not exists("/" + path):
+        install_file(path, contents)
+        return
+    with open("/" + path, "rb") as current:
+        if current.read() == contents:
+            return
+    pending, backup = path + ".pm-new", path + ".pm-old"
+    if exists("/" + pending) or exists("/" + backup):
+        raise OSError("Unfinished Notepad-- upgrade: preserve the staged files before retrying")
+    install_file(pending, contents)
+    try:
+        move_file(path, backup)
+    except OSError:
+        move_file(pending)
+        raise
+    try:
+        move_file(pending, path)
+    except OSError:
+        move_file(backup, path)
+        move_file(pending)
+        raise
+    move_file(backup)
+
+replace("home/notepad.wasm", b64decode(b'''@PAYLOAD@'''))
+replace("home/notepad.py", b'from _ioc import run_wasm\nraise SystemExit(run_wasm("/home/notepad.wasm"))\n')
+print("Installed Notepad--. Run: python /home/notepad.py")

@@ -29,6 +29,16 @@ Selene and Burmese run the installed shell script at startup. Keep the
 installed files trusted. Cerberus selects its built-in Stitch adapter from
 the installed WASM header so applications can still use the child program slot.
 
+## Notepad-- 1.1
+
+Save and close the editor before updating. On Cerberus with APC, run `apc -y`
+and then `apc -i notepad--@1.1`. For a pkg installation use
+`pkg update notepad--`. Existing documents stay on disk.
+
+Version 1.1 batches queued input and sends only changed cells. The shared
+[editor source](../industrial-wasm/notepad.lua) and
+[build script](../industrial-wasm/build-notepad.py) use the Selene toolchain.
+
 ## Cerberus Assembly Package Catalogue
 
 Run `apc -y` to synchronize the GitHub catalog, `apc -li` to list releases, and `apc -i dc18` to install DC18. If an earlier installer already put the executable on disk, use `apc -if dc18` to replace it and bring it under APC management. `apc --help` lists the other flags.
