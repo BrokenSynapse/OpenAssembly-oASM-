@@ -478,4 +478,7 @@ int cerberus_ls(const char *path){
     W(fd_close)(fd);return 1;
 }
 #include "../guest/cerberus_editor.h"
+#ifdef STITCH_INLINE
+#include "stitch_inline.h"
+#endif
 #endif

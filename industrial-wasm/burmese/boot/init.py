@@ -169,8 +169,23 @@ if __name__ == "__main__":
         print("Burmese | Python", sys.version.split()[0])
     from line_editor import readline
     editor = readline
+    started = False
     while True:
         try:
+            # BEGIN default shell
+            if not os.path.isfile("/home/stitch.py"):
+                started = False
+            elif not started:
+                started = True
+                with open("/home/stitch.py", "rb") as source:
+                    data = source.read()
+                    if not data.startswith(b"# Stitch shell v1\n"):
+                        raise ValueError("Unrecognized stitch.py")
+                    program = compile(data, "/home/stitch.py", "exec")
+                    del data
+                exec(program, {"__name__": "__main__", "__file__": "/home/stitch.py"})
+                print("Returned to Burmese.")
+            # END default shell
             line = (editor or input)(os.getcwd() + " # ")
             if line.strip() == "exit":
                 break

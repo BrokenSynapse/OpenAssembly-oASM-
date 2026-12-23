@@ -2,22 +2,36 @@
 import ast
 import io
 from pathlib import Path
-import pycdlib
+
+
+def editor_source(root, out, core):
+    generate_key(root, out / "cerberus_stitch_generated.h", core)
+    helpers = (root / "guest/cerberus_stitch.h").read_text().split("static int optical_bytes")[0]
+    editor = (root / "guest/cerberus_editor.h").read_text()
+    start = editor.index("        else if(k==2 && pos)")
+    stop = editor.index("\n    }\n}", start)
+    editor = editor[:start] + "        else stitch_key(k==2?715:k==6?717:k==127?8:k,&pos,&len);" + editor[stop:]
+    editor = editor.replace("0xef6c76", "0x60cf79").replace("prompt,0x60cf79", "prompt,0xf0ab59")
+    return helpers + editor
 
 
 def generate(root, out):
+    import pycdlib
+    iso = pycdlib.PyCdlib()
+    iso.open(str(root.parent / "src/industrialOc/resources/assets/industrialoc/wasm/stitch.iso"))
+    binary = io.BytesIO()
+    iso.get_file_from_iso_fp(binary, iso_path="/STITCH.WAS;1")
+    iso.close()
+    generate_key(root, out, binary.getvalue())
+
+
+def generate_key(root, out, data):
     # Use the same ABI decoder as Burmese without importing its guest-only drivers.
     adapter = root / "stitch/burmese.py"
     tree = ast.parse(adapter.read_text())
     decoder = next(node for node in tree.body if isinstance(node, ast.FunctionDef) and node.name == "load_key")
     namespace = {}
     exec(compile(ast.Module([decoder], []), str(adapter), "exec"), namespace)
-    iso = pycdlib.PyCdlib()
-    iso.open(str(root.parent / "src/industrialOc/resources/assets/industrialoc/wasm/stitch.iso"))
-    binary = io.BytesIO()
-    iso.get_file_from_iso_fp(binary, iso_path="/STITCH.WAS;1")
-    iso.close()
-    data = binary.getvalue()
     ops, imports = namespace["load_key"](data)
     code = ["static const unsigned char stitch_module[]={" + ",".join(map(str, data)) + "};",
             "static void stitch_key(unsigned key,unsigned *pos,unsigned *len){"]

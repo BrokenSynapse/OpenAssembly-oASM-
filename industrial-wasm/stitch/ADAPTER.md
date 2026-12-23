@@ -1,5 +1,11 @@
 # Stitch guest adapter v1
 
+See [the package guide](../../packages/README.md#stitch-10) for current installation.
+Run `python industrial-wasm/package-stitch.py` with the Python wasmtime package
+and WASI SDK 34 (set WASI_SDK_PATH if outside build/) to regenerate the three
+installers and Cerberus APC file. Rebuild the guest discs when changing the
+startup hooks. The Cerberus build also needs wasmtime for the inline editor.
+
 The same stitch.wasm module runs on any WASM implementation that supplies four
 function imports under stitch_v1. Call the session export with no arguments.
 Each iteration calls draw(), then read() -> i32. EOF (-1) returns to the caller.

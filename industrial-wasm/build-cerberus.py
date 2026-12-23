@@ -5,6 +5,8 @@ import struct
 import subprocess
 import tarfile
 import pycdlib
+from wasmtime import wat2wasm
+from cerberus_stitch_build import editor_source
 from build import ROOT, OUT, SDK
 
 def archive(*files):
@@ -18,6 +20,9 @@ def archive(*files):
     return stream.getvalue()
 
 OUT.mkdir(exist_ok=True)
+core = bytes(wat2wasm((ROOT / "stitch/core.wat").read_text()))
+editor = editor_source(ROOT, OUT, core).replace("cerberus_prompt_line", "stitch_prompt_line")
+(OUT / "stitch_inline.h").write_text(editor)
 art = (ROOT / "art/fastfetch/cerberus-hd.txt").read_text(encoding="ascii")
 (OUT / "cerberus_fetch_art.h").write_text(
     "static const char fetch_art[] =\n" +
@@ -29,7 +34,7 @@ clang = SDK / "bin/clang.exe"
 entry = "-Wl,--export=industrial_main,--strip-all"
 guest = OUT / "cerberus.wasm"
 installer = OUT / "cerberus-install.wasm"
-subprocess.run([clang, "-Os", "-DCERBERUS", "-I"+str(OUT), *["-Wl,--wrap=__imported_wasi_snapshot_preview1_"+n for n in ("clock_time_get","fd_write","fd_close","fd_seek")], "-mexec-model=reactor", entry,
+subprocess.run([clang, "-Os", "-DCERBERUS", "-DSTITCH_INLINE", "-I"+str(OUT), *["-Wl,--wrap=__imported_wasi_snapshot_preview1_"+n for n in ("clock_time_get","fd_write","fd_close","fd_seek")], "-mexec-model=reactor", entry,
                 ROOT/"guest/cerberus.c", ROOT/"python-runtime/ioc_wasi.c", "-o", guest], check=True)
 subprocess.run([clang, "-Os", "-nostdlib", "-Wl,--no-entry", entry,
                 ROOT/"guest/cerberus_install.c", "-o", installer], check=True)

@@ -354,14 +354,33 @@ static int pipeline(char *line){
     return 0;
 }
 unsigned industrial_main(void){
+#ifdef STITCH_INLINE
+    extern char *stitch_prompt_line(const char *,const char *,const char *);
+    int stitch=0, dismissed=0;
+#endif
     ioc_banner("Cerberus | native wasm32 shell","Type help to list available commands.");
     unsigned catalog_size=0;
     unsigned char *catalog=apc_read(APC_INDEX,65535,&catalog_size);
     if(catalog){apc_completions(catalog,catalog_size);free(catalog);}
     for(;;){
-        char prompt[110];
+        char prompt[120];
+#ifdef STITCH_INLINE
+        /* Keep the child execution slot free for applications and installers. */
+        unsigned char header[17];
+        int installed=cerberus_read("home/stitch.wasm",0,header,sizeof(header))==sizeof(header)
+            && !memcmp(header,"\0asm\1\0\0\0\0\7\6Stitch",sizeof(header));
+        if(!installed)dismissed=0;
+        if(installed&&!dismissed&&!stitch)cerberus_print("Stitch 1.0 / Cerberus\n");
+        stitch=installed&&!dismissed;
+        snprintf(prompt,sizeof(prompt),stitch?"stitch:%s # ":"%s # ",cwd);
+        char *args=(stitch?stitch_prompt_line:cerberus_prompt_line)(prompt,commands,package_names);
+        if(stitch&&(!args||!strcmp(args,"exit"))){
+            dismissed=1;stitch=0;cerberus_print("Returned to Cerberus.\n");continue;
+        }
+#else
         snprintf(prompt,sizeof(prompt),"%s # ",cwd);
         char *args=cerberus_prompt_line(prompt,commands,package_names);
+#endif
         if(!args)return 0;
         int affinity_command=!strncmp(args,"taskset -c ",11);
         if(affinity_command||!strncmp(args,"bg ",3)||!strncmp(args,"fg ",3)){

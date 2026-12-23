@@ -1,4 +1,28 @@
 {
+  "stitch": {
+    "name": "Stitch",
+    "version": "1.0",
+    "installers": {
+      "cerberus": {
+        "file": "installers/stitch/cerberus.wasm",
+        "launch": "/home/stitch.wasm"
+      },
+      "selene": {
+        "file": "installers/stitch/selene.lua",
+        "launch": "run stitch.lua"
+      },
+      "burmese": {
+        "file": "installers/stitch/burmese.py",
+        "launch": "python /home/stitch.py"
+      }
+    },
+    "apc": [
+      {
+        "version": "1.0",
+        "file": "native/stitch/1.0.apc"
+      }
+    ]
+  },
   "dc-oasm": {
     "name": "Draconic Control Redux for oASM",
     "version": "18.0",

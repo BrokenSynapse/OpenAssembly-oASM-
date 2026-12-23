@@ -470,8 +470,24 @@ local function line()
 end
 
 collectgarbage("generational")
+local started = false
 write("Selene 1.0.0", 0x9dbaff); say(" / " .. ioc_lua_release .. "   Type help.")
 while true do
+  -- BEGIN default shell
+  refreshJournal()
+  if not entries["stitch.lua"] then started = false
+  elseif not started then
+    started = true
+    local ok, err = pcall(function()
+      local program = platform.read("stitch.lua")
+      assert(program:match("^%-%- Stitch shell v1\n"), "Unrecognized stitch.lua")
+      assert(load(program, "@stitch.lua", "t", env))()
+    end)
+    platform.clear()
+    if not ok then say(err) end
+    say("Returned to Selene.")
+  end
+  -- END default shell
   local text = line()
   if not text or text == "exit" then return end
   refreshJournal()
