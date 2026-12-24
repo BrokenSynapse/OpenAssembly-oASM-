@@ -114,5 +114,16 @@
         "file": "native/gauge-demo/1.0.apc"
       }
     ]
+  },
+  "quake": {
+    "name": "Ironwail / LibreQuake",
+    "version": "1.0",
+    "installers": {},
+    "apc": [
+      {
+        "version": "1.0",
+        "file": "native/quake/1.0.apc"
+      }
+    ]
   }
 }
