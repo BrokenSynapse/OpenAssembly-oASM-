@@ -10,6 +10,8 @@ apc -i quake
 /home/quake.wasm
 ```
 
+If you installed the initial 1.0 build, exit Quake and run `apc -if quake` to refresh the launcher with the pickup visibility fix and HP indicators. The installer checks and reuses intact data files. The included Cerberus disc adds bulk relay transfers.
+
 The installer retrieves 28 numbered parts automatically. Retry the same install command after an interrupted download. Keep the hidden data files alongside the executable. `apc -rm quake` retains them for reuse. `apc -rma quake` also removes them. Deleting files on the append-only filesystem does not compact the drive.
 
 Esc, P or Pause toggles pause. Press Q while paused to exit. Shift+Esc releases the monitor on the updated mod. Minus toggles FPS.
