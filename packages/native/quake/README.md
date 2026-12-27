@@ -16,6 +16,12 @@ To update an existing copy, use `apc -if quake`. With multiple drives, select th
 
 APC checks the 28 data parts and reuses intact files. If a download is interrupted, repeat the install command. Keep the hidden data files with the executable.
 
+## Floppy saves
+
+Use the OpenAssembly build with FireWire game saves. Press F2 to save or F3 to load. Left and Right switch between the game disk and connected floppy drives. The menu shows the Cerberus drive number, size and read/write (RW) or read-only (RO) status. Reopen the menu after changing disks. Quick saves and quick loads follow the selected drive for this session. Options always stay on the game disk.
+
+A floppy holds one file per occupied slot (`quake0.sav` through `quake19.sav`, plus `quake20.sav` for quicksave). An overwrite needs enough free space to stage the new save while preserving the previous one. Game-disk saves retain their existing backup banks. Keep all game data on the installation drive.
+
 ## Video and controls
 
 Open **Esc → Options → Resolution** and press **Enter** to see the full list. Move with the arrow keys, press Enter to apply, then leave Options with Esc to save. The star marks the saved choice and a dash marks an unavailable mode. Select BIOS to follow the monitor's boot setting. Left and Right on the options row also cycle through available modes.
