@@ -1,20 +1,8 @@
 # LibreQuake for OpenAssembly
 
-This single-player port of Ironwail 0.8.2 includes the full LibreQuake map set, the start hub, the ending, the pause menu, save slots and options. Some upstream maps are placeholders. Sound effects require compatible OAsm audio hardware.
+OpenAssembly 1.0.17 uses `quake` for the private launcher. Put your own classic game packs under `config/OpenAssembly/media/import/quake/id1/` on the client. Install with `apc -i quake` on one drive or `apc -i /2/ quake` on multiple drives. Use `-if` to update.
 
-## Install or update
-
-Use a Cerberus system with APC2, an OAsm 3D GPU, at least 20 MiB of addressable guest RAM and 28 MiB free disk space. Exit the game before updating. On a single-drive system, run the following for a fresh install.
-
-```
-apc -y
-apc -i quake
-/1/home/quake.wasm
-```
-
-To update an existing copy, use `apc -if quake`. With multiple drives, select the logical target explicitly. For example, run `apc -if /2/ quake` to update an installation on drive 2 and launch it with `/2/quake.wasm`. Use `-i` for a fresh install. Older Cerberus versions use `/home/quake.wasm` on the boot drive.
-
-APC checks the 28 data parts and reuses intact files. If a download is interrupted, repeat the install command. Keep the hidden data files with the executable.
+The free campaign has a separate name. On a machine with the LibreQuake package on its local APC shelf, use `apc -i librequake` and run `librequake.wasm`. The older network package in this directory uses the original name and 28 data parts. Keep those parts with that package. Use the current Cerberus disc supplied by your [Minecraft release](../../../README.md#releases) to update the system.
 
 ## Floppy saves
 
@@ -45,19 +33,3 @@ Gameplay now renders whenever the simulation clock has advanced. With Minus enab
 F8 opens a prompt. Enter ends the current game and loads the benchmark map. Esc cancels. The test draws three 720-frame panoramas from LibreQuake demo1 viewpoints with actors frozen. Full uses lq_e1m4 and Lite uses lq_e0m1. Compare the same edition, map and active resolution. This is an OAsm rendering test. Desktop timedemo plays the network recording and measures a different workload.
 
 Map loading and one warm-up presentation are excluded. Esc stops a run. Results stay on screen until F8 repeats, Enter starts a new game or Q exits. The guest counts completed presentations, which can exceed monitor refresh.
-
-## Building
-
-Extract source.zip, then work in industrial-wasm/ironwail-0.8.2/Quake. Set WASI_CC to the full path of WASI SDK 34 clang. Use Python 3 with pycdlib installed and the LibreQuake full.zip supplied separately, in ~/Downloads/full.zip with full/id1/pak0.pak and pak1.pak. Both editions read the menu artwork from this archive.
-
-```
-python fullpack.py
-python make.py --apc
-python package.py
-```
-
-package.py reads the license from ~/Downloads/full.zip. The optional test build uses `python make.py --apc --maps` and `node fullcheck.js 20`. Rebuild without --maps before packaging.
-
-See source.zip for engine source and GPL v2 license, and COPYING-LibreQuake.txt for data credits and terms.
-
-The generated camera headers are included. To regenerate both, run python camera.py in the Quake directory with the folder containing full.zip and lite.zip as its argument. Run node democheck.js after building full.bin and quake.wasm to check F8 twice against a synthetic clock.
