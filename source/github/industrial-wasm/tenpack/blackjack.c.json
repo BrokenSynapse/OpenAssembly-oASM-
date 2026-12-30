@@ -1,0 +1,39 @@
+{
+  "sha": "1e8d6e8c840f5e2712ac4742ebd9e220ab6fbbd2",
+  "url": "https://api.github.com/repos/arthurcaccavo/blackjack.c/git/trees/1e8d6e8c840f5e2712ac4742ebd9e220ab6fbbd2",
+  "tree": [
+    {
+      "path": ".gitignore",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "06d850c85475be0e7fca36f1e83a6e7af6c22f4a",
+      "size": 10,
+      "url": "https://api.github.com/repos/arthurcaccavo/blackjack.c/git/blobs/06d850c85475be0e7fca36f1e83a6e7af6c22f4a"
+    },
+    {
+      "path": "LICENSE",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cf1ab25da0349f84a3fdd40032f0ce99db813b8b",
+      "size": 1210,
+      "url": "https://api.github.com/repos/arthurcaccavo/blackjack.c/git/blobs/cf1ab25da0349f84a3fdd40032f0ce99db813b8b"
+    },
+    {
+      "path": "blackjack.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "12863d75409ad8cf1edf9fb6cfcb843d44f4b2c0",
+      "size": 17793,
+      "url": "https://api.github.com/repos/arthurcaccavo/blackjack.c/git/blobs/12863d75409ad8cf1edf9fb6cfcb843d44f4b2c0"
+    },
+    {
+      "path": "inst.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7473d43fae34c4552f7a7acecd29efb4bcd9c47b",
+      "size": 2374,
+      "url": "https://api.github.com/repos/arthurcaccavo/blackjack.c/git/blobs/7473d43fae34c4552f7a7acecd29efb4bcd9c47b"
+    }
+  ],
+  "truncated": false
+}

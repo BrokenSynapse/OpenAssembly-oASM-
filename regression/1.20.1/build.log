@@ -1,0 +1,94 @@
+14746 classes mapped
+src\lex\java\dev\powertransport\wire\WireClient.java:18: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+   static RenderType texture(String name){return RenderType.entityCutoutNoCull(new ResourceLocation(SuperconductingWire.ID,"textures/block/"+name+".png"));}
+                                                                               ^
+src\lex\java\dev\powertransport\wire\SuperconductingWire.java:37: warning: [removal] get() in FMLJavaModLoadingContext has been deprecated and marked for removal
+        var bus=FMLJavaModLoadingContext.get().getModEventBus();
+                                        ^
+src\oa\java\dev\industrialoc\GameAudio.java:74: warning: [removal] ResourceLocation(String) in ResourceLocation has been deprecated and marked for removal
+                           ClientboundSoundPacket var21 = new ClientboundSoundPacket(net.minecraft.core.Holder.direct(net.minecraft.sounds.SoundEvent.createVariableRangeEvent(new net.minecraft.resources.ResourceLocation("industrialoc:games/" + Integer.toHexString(var6.id)))), SoundSource.RECORDS, var10, var12, var14, (float)var7[var8], 1.0F, java.util.concurrent.ThreadLocalRandom.current().nextLong());
+                                                                                                                                                                               ^
+src\oa\java\dev\industrialoc\DriveSounds.java:551: warning: [removal] ResourceLocation(String) in ResourceLocation has been deprecated and marked for removal
+         ClientboundSoundPacket var14 = new ClientboundSoundPacket(net.minecraft.core.Holder.direct(net.minecraft.sounds.SoundEvent.createVariableRangeEvent(new net.minecraft.resources.ResourceLocation("industrialoc:drives/" + var13 + "_" + var2))), SoundSource.BLOCKS, var7, var9, var11, var3, var1 == 2 ? 86.7F / 120F : 1.0F, java.util.concurrent.ThreadLocalRandom.current().nextLong());
+                                                                                                                                                             ^
+src\oa\java\dev\industrialoc\PixelRenderer.java:56: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+      this.id = new ResourceLocation("industrialoc", "dynamic/" + name);
+                ^
+src\oa\java\dev\industrialoc\RackDisplayScreen.java:17: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+   private static final ResourceLocation BORDER = new ResourceLocation("opencomputers", "textures/gui/borders.png");
+                                                  ^
+src\oa\java\dev\industrialoc\Packets.java:16: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+        channel=NetworkRegistry.newSimpleChannel(new ResourceLocation("industrialoc",name),()->"1","1"::equals,"1"::equals);
+                                                 ^
+src\oa\java\dev\industrialoc\ForgeContent.java:20: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+    static ResourceLocation id(String id){return new ResourceLocation("industrialoc",id);}
+                                                 ^
+src\oa\java\dev\industrialoc\ClientRecordDeck.java:88: warning: [removal] ResourceLocation(String) in ResourceLocation has been deprecated and marked for removal
+         if(!(net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(new ResourceLocation(deck.record)) instanceof RecordItem item))return;
+                                                                           ^
+src\oa\java\dev\industrialoc\NoteApproximation.java:90: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+            try(var codec=new com.mojang.blaze3d.audio.OggAudioStream(source.open(new ResourceLocation("minecraft", "sounds/note/" + instrument + ".ogg")))) { {
+                                                                                  ^
+src\oa\java\dev\industrialoc\IndustrialOC.java:176: warning: [removal] get() in FMLJavaModLoadingContext has been deprecated and marked for removal
+      var bus=net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext.get().getModEventBus();
+                                                                        ^
+src\oa\java\dev\industrialoc\IndustrialOC.java:408: warning: non-varargs call of varargs method with inexact argument type for last parameter;
+      var10000.registerAll(var10001);
+                           ^
+  cast to Object for a varargs call
+  cast to Object[] for a non-varargs call and to suppress this warning
+src\oa\java\dev\industrialoc\CrtView.java:36: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+               BakedModel var9 = (BakedModel)var1.get(new ModelResourceLocation(new ResourceLocation("industrialoc", var8), var4));
+                                                                                ^
+src\oa\java\dev\industrialoc\CrtView.java:50: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+            BakedModel var17 = (BakedModel)var1.get(new ModelResourceLocation(new ResourceLocation("industrialoc", var15), var4));
+                                                                              ^
+src\oa\java\dev\industrialoc\CrtView.java:62: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+            ModelResourceLocation var18 = new ModelResourceLocation(new ResourceLocation("industrialoc", "crt_monitor"), var16);
+                                                                    ^
+src\oa\java\dev\industrialoc\DiscPresentation.java:23: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+      for(String name:ITEMS) event.register(new ResourceLocation("industrialoc","item/"+name+"_gui"));
+                                            ^
+src\oa\java\dev\industrialoc\DiscPresentation.java:27: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+         var key = new ModelResourceLocation(new ResourceLocation("industrialoc",name),"inventory");
+                                             ^
+src\oa\java\dev\industrialoc\DiscPresentation.java:29: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+         var small=event.getModels().get(new ResourceLocation("industrialoc","item/"+name+"_gui"));
+                                         ^
+src\oa\java\dev\industrialoc\DiscScreen.java:12: warning: [removal] ResourceLocation(String) in ResourceLocation has been deprecated and marked for removal
+   private static final ResourceLocation TEXTURE = new ResourceLocation("textures/gui/container/dispenser.png");
+                                                   ^
+src\oa\java\dev\industrialoc\HardwareScreen.java:11: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+   private static final ResourceLocation SLOT = new ResourceLocation("opencomputers", "textures/gui/slot.png");
+                                                ^
+src\oa\java\dev\industrialoc\HardwareScreen.java:78: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+         texture=new ResourceLocation("opencomputers", "textures/gui/server.png");
+                 ^
+src\oa\java\dev\industrialoc\HardwareScreen.java:98: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+               texture=new ResourceLocation("opencomputers", "textures/icons/" + icon + ".png");
+                       ^
+src\oa\java\dev\industrialoc\MotorSound.java:31: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+      super(new ResourceLocation("industrialoc", "drives/pcm"), SoundSource.BLOCKS, net.minecraft.util.RandomSource.create());
+            ^
+src\oa\java\dev\industrialoc\PrivateEffects.java:22: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+      super(new ResourceLocation("industrialoc", "drives/pcm"), SoundSource.RECORDS, net.minecraft.util.RandomSource.create());
+            ^
+src\oa\java\dev\industrialoc\SpindleLoop.java:28: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+      super(new ResourceLocation("industrialoc", switch (channel) {
+            ^
+src\oa\java\dev\industrialoc\TerminalTexture.java:15: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+   private static final ResourceLocation ID = new ResourceLocation("industrialoc", "dynamic/terminal_rows");
+                                              ^
+src\oa\java\dev\industrialoc\TrayRenderer.java:180: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+      ResourceLocation var6 = new ResourceLocation("industrialoc", "textures/item/" + TrayMotion.ITEMS[var5] + ".png");
+                              ^
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+27 warnings
+490 classes mapped
+Leviathan-Energy-API-1.20.1-1.0.0.jar 1892
+Leviathan-Exchange-1.20.1-1.0.0.jar 119295
+OpenAssembly-1.20.1-1.0.17.jar 12008955
+63880 SRG names

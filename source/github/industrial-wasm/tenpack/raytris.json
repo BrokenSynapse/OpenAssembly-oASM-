@@ -1,0 +1,221 @@
+{
+  "sha": "f5bc3f5ace03341fba298ee60d20a02c6c7d6d66",
+  "url": "https://api.github.com/repos/branchpanic/raytris/git/trees/f5bc3f5ace03341fba298ee60d20a02c6c7d6d66",
+  "tree": [
+    {
+      "path": ".clang-format",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4fbc00436b7d01c0d482bc0809c360388911bac8",
+      "size": 38,
+      "url": "https://api.github.com/repos/branchpanic/raytris/git/blobs/4fbc00436b7d01c0d482bc0809c360388911bac8"
+    },
+    {
+      "path": ".gitignore",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3205f93e930253f521ce5d862482780e92c29d56",
+      "size": 180,
+      "url": "https://api.github.com/repos/branchpanic/raytris/git/blobs/3205f93e930253f521ce5d862482780e92c29d56"
+    },
+    {
+      "path": "CMakeLists.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5d20cb9b5b6613aa9d1a95c2c23b50216eac9ee8",
+      "size": 500,
+      "url": "https://api.github.com/repos/branchpanic/raytris/git/blobs/5d20cb9b5b6613aa9d1a95c2c23b50216eac9ee8"
+    },
+    {
+      "path": "LICENSE",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0e259d42c996742e9e3cba14c677129b2c1b6311",
+      "size": 7048,
+      "url": "https://api.github.com/repos/branchpanic/raytris/git/blobs/0e259d42c996742e9e3cba14c677129b2c1b6311"
+    },
+    {
+      "path": "README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a024f5a9887d5af79d26eee0588e234dcf293082",
+      "size": 828,
+      "url": "https://api.github.com/repos/branchpanic/raytris/git/blobs/a024f5a9887d5af79d26eee0588e234dcf293082"
+    },
+    {
+      "path": "docs",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "55c5c40d48c83db7b714915298006f88239b6d10",
+      "url": "https://api.github.com/repos/branchpanic/raytris/git/trees/55c5c40d48c83db7b714915298006f88239b6d10"
+    },
+    {
+      "path": "docs/raytris.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b86bd05b0ce67a74b2ee9b95aa49c67ec796fca2",
+      "size": 71918,
+      "url": "https://api.github.com/repos/branchpanic/raytris/git/blobs/b86bd05b0ce67a74b2ee9b95aa49c67ec796fca2"
+    },
+    {
+      "path": "graphics.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "afbbcfeed91424d0f1cf4bff63bbf81c92bb4226",
+      "size": 3737,
+      "url": "https://api.github.com/repos/branchpanic/raytris/git/blobs/afbbcfeed91424d0f1cf4bff63bbf81c92bb4226"
+    },
+    {
+      "path": "graphics.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8627328c6539489b8f222c57437cc7f060fd74ab",
+      "size": 878,
+      "url": "https://api.github.com/repos/branchpanic/raytris/git/blobs/8627328c6539489b8f222c57437cc7f060fd74ab"
+    },
+    {
+      "path": "main.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9954b0bace930d8f1ae7a05fd7f1c1bcc37a8109",
+      "size": 985,
+      "url": "https://api.github.com/repos/branchpanic/raytris/git/blobs/9954b0bace930d8f1ae7a05fd7f1c1bcc37a8109"
+    },
+    {
+      "path": "raytris.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7250b863cc1d5130d851161c563b42ca81c43344",
+      "size": 7330,
+      "url": "https://api.github.com/repos/branchpanic/raytris/git/blobs/7250b863cc1d5130d851161c563b42ca81c43344"
+    },
+    {
+      "path": "raytris.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3dd46e7d52f41781a9191ea73880acf05e8203ef",
+      "size": 2811,
+      "url": "https://api.github.com/repos/branchpanic/raytris/git/blobs/3dd46e7d52f41781a9191ea73880acf05e8203ef"
+    },
+    {
+      "path": "resources",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "45233ea97fddafd2e1b82df65aef9648fdd49b43",
+      "url": "https://api.github.com/repos/branchpanic/raytris/git/trees/45233ea97fddafd2e1b82df65aef9648fdd49b43"
+    },
+    {
+      "path": "resources/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5e7da0dde584259aee751ae5dd438597e44ce0c3",
+      "size": 285,
+      "url": "https://api.github.com/repos/branchpanic/raytris/git/blobs/5e7da0dde584259aee751ae5dd438597e44ce0c3"
+    },
+    {
+      "path": "resources/raytris.ini",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "060a10a9b89496c18184021c55ee57efc66be1be",
+      "size": 268,
+      "url": "https://api.github.com/repos/branchpanic/raytris/git/blobs/060a10a9b89496c18184021c55ee57efc66be1be"
+    },
+    {
+      "path": "resources/shaders",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "183ce3531880f395b7d1421229a2cfeb338aebf3",
+      "url": "https://api.github.com/repos/branchpanic/raytris/git/trees/183ce3531880f395b7d1421229a2cfeb338aebf3"
+    },
+    {
+      "path": "resources/shaders/background",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "f3432884cbbb496136453171debbe88069e52f48",
+      "url": "https://api.github.com/repos/branchpanic/raytris/git/trees/f3432884cbbb496136453171debbe88069e52f48"
+    },
+    {
+      "path": "resources/shaders/background/none.fs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "96631de1805d326d5e70f1962309f2441d5c88b1",
+      "size": 240,
+      "url": "https://api.github.com/repos/branchpanic/raytris/git/blobs/96631de1805d326d5e70f1962309f2441d5c88b1"
+    },
+    {
+      "path": "resources/shaders/background/sky.fs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b0c54298fe842c4638692310dd290de177583e50",
+      "size": 904,
+      "url": "https://api.github.com/repos/branchpanic/raytris/git/blobs/b0c54298fe842c4638692310dd290de177583e50"
+    },
+    {
+      "path": "scripts",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "e6b3b74e0d150776db81b0c301f9c691e04dacb5",
+      "url": "https://api.github.com/repos/branchpanic/raytris/git/trees/e6b3b74e0d150776db81b0c301f9c691e04dacb5"
+    },
+    {
+      "path": "scripts/hex2vec.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6a80e3c89aae04db1c9eee1cd7abcef1f54a57b8",
+      "size": 310,
+      "url": "https://api.github.com/repos/branchpanic/raytris/git/blobs/6a80e3c89aae04db1c9eee1cd7abcef1f54a57b8"
+    },
+    {
+      "path": "settings.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8a54faca6ead10943a72808e7841113cf9dff469",
+      "size": 2426,
+      "url": "https://api.github.com/repos/branchpanic/raytris/git/blobs/8a54faca6ead10943a72808e7841113cf9dff469"
+    },
+    {
+      "path": "settings.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6bb4528bf973f6619fe9a3990f77201e77ba2c6a",
+      "size": 781,
+      "url": "https://api.github.com/repos/branchpanic/raytris/git/blobs/6bb4528bf973f6619fe9a3990f77201e77ba2c6a"
+    },
+    {
+      "path": "tetromino.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "037e1f93f7d2042dd5e6bb55b1b5f3c3be6bf83f",
+      "size": 3052,
+      "url": "https://api.github.com/repos/branchpanic/raytris/git/blobs/037e1f93f7d2042dd5e6bb55b1b5f3c3be6bf83f"
+    },
+    {
+      "path": "tetromino.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a84b97a9d1893f6da66349b0fbfe14060076da07",
+      "size": 864,
+      "url": "https://api.github.com/repos/branchpanic/raytris/git/blobs/a84b97a9d1893f6da66349b0fbfe14060076da07"
+    },
+    {
+      "path": "third_party",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "4cfda8b3c270ef51b90d848750f2517cae6cbd6c",
+      "url": "https://api.github.com/repos/branchpanic/raytris/git/trees/4cfda8b3c270ef51b90d848750f2517cae6cbd6c"
+    },
+    {
+      "path": "third_party/inih",
+      "mode": "160000",
+      "type": "commit",
+      "sha": "e192e4762749cfe3bc350e0353aa82b1a849256d"
+    },
+    {
+      "path": "third_party/raylib",
+      "mode": "160000",
+      "type": "commit",
+      "sha": "b6c8d343dca2ef19c23c50975328a028124cf3cb"
+    }
+  ],
+  "truncated": false
+}

@@ -1,0 +1,18 @@
+<workspace>\forge120\work\current-bundle\final\source\forge112\MapClient.java:10: warning: [deprecation] Remapper() in Remapper has been deprecated
+public class MapClient extends Remapper {
+       ^
+1 warning
+<workspace>\forge120\work\current-bundle\final\source\forge112\MapClient.java:10: warning: [deprecation] Remapper() in Remapper has been deprecated
+public class MapClient extends Remapper {
+       ^
+1 warning
+Note: Some input files use or override a deprecated API.
+
+Note: Recompile with -Xlint:deprecation for details.
+
+Note: Some input files use unchecked or unsafe operations.
+
+Note: Recompile with -Xlint:unchecked for details.
+
+
+449 compiled classes, 0 unresolved internal references

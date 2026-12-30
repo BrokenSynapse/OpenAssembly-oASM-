@@ -1,0 +1,22 @@
+k9_guest
+Exit code 0
+K9 APC, GPU, pointer, terminal, editor, dirty close, Start and desktop exit passed
+K9 title bar minimize and taskbar restore passed for all six built-in windows
+DOOM Collection, nine launch choices, Master Levels, keyboard and restore passed
+K9 multi-drive shortcut discovery, install, reinstall, launch, removal, new files and view preferences passed
+K9 paging, custom targets and stale receipt filtering passed
+K9 display panel, terminal mode changes, interlace, invalid timing and default reset passed
+K9 full executable writes, corruption rejection, previous file retention and retry passed
+K9 shell change notifications, document drag, built-in drag, reload, cancel and delete passed
+K9 Explorer right-click delete passed
+K9 moved game icons, open on release, hide, reset and APC uninstall passed
+K9 scaling by button and keyboard, consistent input, persistence and mode limits passed
+K9 incremental typing, backspace and history match full repaints at three display settings
+K9 wheel, pages, corner resizing, drag without intermediate motion and music commands passed
+Independent player APC installed from cache and launched by K9 shortcut
+K9 stock column, row pitch and reload passed
+K9 optical to boot to disk 2 to floppy to swapped multi-track CD-RW passed
+Explorer right click rename preserves contents
+Notepad multi-chunk CRLF, editable binary on media and fixed drives, Explorer Edit passed
+Notepad exact 1 MiB save and safe rejection above limit passed
+K9 built-in maximize, switch, restore and task rail passed

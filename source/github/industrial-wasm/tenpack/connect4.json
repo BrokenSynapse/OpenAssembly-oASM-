@@ -1,0 +1,47 @@
+{
+  "sha": "6573e2bcbf29126ae971768d817996a0f4ccc6bb",
+  "url": "https://api.github.com/repos/skeeto/connect4/git/trees/6573e2bcbf29126ae971768d817996a0f4ccc6bb",
+  "tree": [
+    {
+      "path": ".gitignore",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "93587f9b89f8809f19a47e9bc854459869aee7e3",
+      "size": 25,
+      "url": "https://api.github.com/repos/skeeto/connect4/git/blobs/93587f9b89f8809f19a47e9bc854459869aee7e3"
+    },
+    {
+      "path": "Makefile",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fe54935a8232e9addd14ac6f52e192fad964c175",
+      "size": 186,
+      "url": "https://api.github.com/repos/skeeto/connect4/git/blobs/fe54935a8232e9addd14ac6f52e192fad964c175"
+    },
+    {
+      "path": "README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2c45546c280677aa6551fd16166a0f8d6c0a2385",
+      "size": 285,
+      "url": "https://api.github.com/repos/skeeto/connect4/git/blobs/2c45546c280677aa6551fd16166a0f8d6c0a2385"
+    },
+    {
+      "path": "UNLICENSE",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "68a49daad8ff7e35068f2b7a97d643aab440eaec",
+      "size": 1211,
+      "url": "https://api.github.com/repos/skeeto/connect4/git/blobs/68a49daad8ff7e35068f2b7a97d643aab440eaec"
+    },
+    {
+      "path": "connect4.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b650cb2546ecdaf72b75b54cd8d3ea0d6e30359e",
+      "size": 20259,
+      "url": "https://api.github.com/repos/skeeto/connect4/git/blobs/b650cb2546ecdaf72b75b54cd8d3ea0d6e30359e"
+    }
+  ],
+  "truncated": false
+}

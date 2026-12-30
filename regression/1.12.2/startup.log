@@ -1,0 +1,7 @@
+OpenAssembly-1.12.2-1.0.17.jar  b0357c7f76ae4e1f0660d867813d10cfd0a83374ab9f70920b626e31be657499
+Filtered isolated client log. Process exit 0.
+[18:21:26] [Client thread/ERROR] [FML]: The mod redstoneflux is expecting signature 8a6abf2cb9e141b866580d369ba6548732eff25f for source RedstoneFlux-1.12-2.1.1.1-universal.jar, however there is no signature matching that description
+[18:21:29] [Sound Library Loader/INFO] [net.minecraft.client.audio.SoundManager]: Sound engine started
+[18:21:36] [Client thread/INFO] [jei]: Starting JEI took 573.9 ms
+[18:21:36] [Client thread/INFO] [FML]: Forge Mod Loader has successfully loaded 19 mods
+[18:21:47] [Client thread/INFO] [Kirino ShutdownManager]: Finished running main shutdown hooks.

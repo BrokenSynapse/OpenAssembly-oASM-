@@ -1,0 +1,79 @@
+{
+  "sha": "67af3b6a3245f40e2fd20cada199c3142bdc57ec",
+  "url": "https://api.github.com/repos/dannyvankooten/cnake/git/trees/67af3b6a3245f40e2fd20cada199c3142bdc57ec",
+  "tree": [
+    {
+      "path": ".clangd",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "00f96eb4c94b44d8ce2f20def1852614d0a88cab",
+      "size": 130,
+      "url": "https://api.github.com/repos/dannyvankooten/cnake/git/blobs/00f96eb4c94b44d8ce2f20def1852614d0a88cab"
+    },
+    {
+      "path": ".gitignore",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d26e73e7c2e9c64a5ff8d0523deb8c820a041a1b",
+      "size": 13,
+      "url": "https://api.github.com/repos/dannyvankooten/cnake/git/blobs/d26e73e7c2e9c64a5ff8d0523deb8c820a041a1b"
+    },
+    {
+      "path": "LICENSE",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fdddb29aa445bf3d6a5d843d6dd77e10a9f99657",
+      "size": 1211,
+      "url": "https://api.github.com/repos/dannyvankooten/cnake/git/blobs/fdddb29aa445bf3d6a5d843d6dd77e10a9f99657"
+    },
+    {
+      "path": "Makefile",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ea2e16a2be615598f7dab8ffee0373a2bf20ae0d",
+      "size": 420,
+      "url": "https://api.github.com/repos/dannyvankooten/cnake/git/blobs/ea2e16a2be615598f7dab8ffee0373a2bf20ae0d"
+    },
+    {
+      "path": "README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "930bbe65b74f10d9035bc369ae453c8c47aad1b7",
+      "size": 630,
+      "url": "https://api.github.com/repos/dannyvankooten/cnake/git/blobs/930bbe65b74f10d9035bc369ae453c8c47aad1b7"
+    },
+    {
+      "path": "cnake.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "56437c744de6571a8f640032c31f9497b9283cfa",
+      "size": 8475,
+      "url": "https://api.github.com/repos/dannyvankooten/cnake/git/blobs/56437c744de6571a8f640032c31f9497b9283cfa"
+    },
+    {
+      "path": "highscore.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0a7636c984ed3b4c0dd883b7777714e4ad63322b",
+      "size": 1726,
+      "url": "https://api.github.com/repos/dannyvankooten/cnake/git/blobs/0a7636c984ed3b4c0dd883b7777714e4ad63322b"
+    },
+    {
+      "path": "highscore.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ca4d3b83c12e7ee63fe649d2d6e68616feaccd12",
+      "size": 424,
+      "url": "https://api.github.com/repos/dannyvankooten/cnake/git/blobs/ca4d3b83c12e7ee63fe649d2d6e68616feaccd12"
+    },
+    {
+      "path": "screenshot.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "31a14f23225c82324325f9b05cace9720f7e08aa",
+      "size": 2819,
+      "url": "https://api.github.com/repos/dannyvankooten/cnake/git/blobs/31a14f23225c82324325f9b05cace9720f7e08aa"
+    }
+  ],
+  "truncated": false
+}

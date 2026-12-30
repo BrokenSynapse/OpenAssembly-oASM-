@@ -1,0 +1,336 @@
+{
+  "sha": "09ba98eb3975c8ea3178dafbd91376dfbbf4aa5e",
+  "url": "https://api.github.com/repos/Alb05/mine/git/trees/09ba98eb3975c8ea3178dafbd91376dfbbf4aa5e",
+  "tree": [
+    {
+      "path": ".gitignore",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "662f6d554304a74fdb9777d5e2acf7d5667e64c4",
+      "size": 14,
+      "url": "https://api.github.com/repos/Alb05/mine/git/blobs/662f6d554304a74fdb9777d5e2acf7d5667e64c4"
+    },
+    {
+      "path": "LICENSE.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fdddb29aa445bf3d6a5d843d6dd77e10a9f99657",
+      "size": 1211,
+      "url": "https://api.github.com/repos/Alb05/mine/git/blobs/fdddb29aa445bf3d6a5d843d6dd77e10a9f99657"
+    },
+    {
+      "path": "Makefile",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "08216a245c40a927f651a5f5b2907a08d99bb81e",
+      "size": 1500,
+      "url": "https://api.github.com/repos/Alb05/mine/git/blobs/08216a245c40a927f651a5f5b2907a08d99bb81e"
+    },
+    {
+      "path": "README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a489031a27af712ad00cc120541f5cdb064e7fba",
+      "size": 301,
+      "url": "https://api.github.com/repos/Alb05/mine/git/blobs/a489031a27af712ad00cc120541f5cdb064e7fba"
+    },
+    {
+      "path": "assets",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "1f7171cffdbc2a1fecb6495c0e27a5686c0d7fe6",
+      "url": "https://api.github.com/repos/Alb05/mine/git/trees/1f7171cffdbc2a1fecb6495c0e27a5686c0d7fe6"
+    },
+    {
+      "path": "assets/img",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "8c9ed71f7ffac131d6bd0fe4d0d5fd9328cb6876",
+      "url": "https://api.github.com/repos/Alb05/mine/git/trees/8c9ed71f7ffac131d6bd0fe4d0d5fd9328cb6876"
+    },
+    {
+      "path": "assets/img/SplashScreen.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a990d47cb0b04e1c2e1e7afd1872499bceda4db2",
+      "size": 14447,
+      "url": "https://api.github.com/repos/Alb05/mine/git/blobs/a990d47cb0b04e1c2e1e7afd1872499bceda4db2"
+    },
+    {
+      "path": "assets/maps",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "a30dc348fd464fc92508427365e1aeb1908e0d08",
+      "url": "https://api.github.com/repos/Alb05/mine/git/trees/a30dc348fd464fc92508427365e1aeb1908e0d08"
+    },
+    {
+      "path": "assets/maps/CreditsMap.gbm",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "12cfcc8982d3a341372cda80e187d679fbd633ea",
+      "size": 2396,
+      "url": "https://api.github.com/repos/Alb05/mine/git/blobs/12cfcc8982d3a341372cda80e187d679fbd633ea"
+    },
+    {
+      "path": "assets/maps/GameOverMap.gbm",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "892b0e62c4e3b279e88f5f8682502d123a2216fb",
+      "size": 2376,
+      "url": "https://api.github.com/repos/Alb05/mine/git/blobs/892b0e62c4e3b279e88f5f8682502d123a2216fb"
+    },
+    {
+      "path": "assets/maps/LoseMap.gbm",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "069af91db4886afe213aeda09a6aedc6a4111f28",
+      "size": 1343,
+      "url": "https://api.github.com/repos/Alb05/mine/git/blobs/069af91db4886afe213aeda09a6aedc6a4111f28"
+    },
+    {
+      "path": "assets/maps/MenuMap.gbm",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d6379a8fa6386dbcae731438f64aca440753dfca",
+      "size": 2376,
+      "url": "https://api.github.com/repos/Alb05/mine/git/blobs/d6379a8fa6386dbcae731438f64aca440753dfca"
+    },
+    {
+      "path": "assets/maps/MineMap.gbm",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "77be1b68fdc46a67a2776c70cef316d144f58378",
+      "size": 2396,
+      "url": "https://api.github.com/repos/Alb05/mine/git/blobs/77be1b68fdc46a67a2776c70cef316d144f58378"
+    },
+    {
+      "path": "assets/maps/WinMap.gbm",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8054a3cd9cfac0c3d86fd15b594607c5655f0302",
+      "size": 1328,
+      "url": "https://api.github.com/repos/Alb05/mine/git/blobs/8054a3cd9cfac0c3d86fd15b594607c5655f0302"
+    },
+    {
+      "path": "assets/maps/WindowMap.gbm",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "66c472b907562886686958bdee99dd34abf04ad2",
+      "size": 1450,
+      "url": "https://api.github.com/repos/Alb05/mine/git/blobs/66c472b907562886686958bdee99dd34abf04ad2"
+    },
+    {
+      "path": "assets/tiles",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "bacd47a1a12f5cad16ee3e6e1674c281cea73b3b",
+      "url": "https://api.github.com/repos/Alb05/mine/git/trees/bacd47a1a12f5cad16ee3e6e1674c281cea73b3b"
+    },
+    {
+      "path": "assets/tiles/MineTiles.gbr",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4910eb2a14e686830ceebe040c4c568977a68dad",
+      "size": 10069,
+      "url": "https://api.github.com/repos/Alb05/mine/git/blobs/4910eb2a14e686830ceebe040c4c568977a68dad"
+    },
+    {
+      "path": "compile.bat",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "02296d602ebc8b4a5419b42d1c14b2e7c32c113b",
+      "size": 1292,
+      "url": "https://api.github.com/repos/Alb05/mine/git/blobs/02296d602ebc8b4a5419b42d1c14b2e7c32c113b"
+    },
+    {
+      "path": "src",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "a98e8079e724e5d31044472f54857d593a5ef342",
+      "url": "https://api.github.com/repos/Alb05/mine/git/trees/a98e8079e724e5d31044472f54857d593a5ef342"
+    },
+    {
+      "path": "src/main.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e3801ed9b590f17be723bd6d79a98978efd31bb6",
+      "size": 10894,
+      "url": "https://api.github.com/repos/Alb05/mine/git/blobs/e3801ed9b590f17be723bd6d79a98978efd31bb6"
+    },
+    {
+      "path": "src/maps",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "46eaf6e17026ffbba65d6053655a6694fe215bf8",
+      "url": "https://api.github.com/repos/Alb05/mine/git/trees/46eaf6e17026ffbba65d6053655a6694fe215bf8"
+    },
+    {
+      "path": "src/maps/CreditsMap.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "82056a11ec80f041619433b5d5987d788210a7e7",
+      "size": 2417,
+      "url": "https://api.github.com/repos/Alb05/mine/git/blobs/82056a11ec80f041619433b5d5987d788210a7e7"
+    },
+    {
+      "path": "src/maps/CreditsMap.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1fc6444738efff104db78d1d7f7355695a88c02e",
+      "size": 582,
+      "url": "https://api.github.com/repos/Alb05/mine/git/blobs/1fc6444738efff104db78d1d7f7355695a88c02e"
+    },
+    {
+      "path": "src/maps/GameOverMap.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3cf80fab34b4152952502ce8dcd533c0397c2e5c",
+      "size": 2423,
+      "url": "https://api.github.com/repos/Alb05/mine/git/blobs/3cf80fab34b4152952502ce8dcd533c0397c2e5c"
+    },
+    {
+      "path": "src/maps/GameOverMap.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "314c3af92672cda7e4bda51f328e577c3dd2f78a",
+      "size": 590,
+      "url": "https://api.github.com/repos/Alb05/mine/git/blobs/314c3af92672cda7e4bda51f328e577c3dd2f78a"
+    },
+    {
+      "path": "src/maps/LoseMap.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b8455e0116af12713e8eefdb5302a7bbbb69015a",
+      "size": 475,
+      "url": "https://api.github.com/repos/Alb05/mine/git/blobs/b8455e0116af12713e8eefdb5302a7bbbb69015a"
+    },
+    {
+      "path": "src/maps/LoseMap.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "78a4962aa433e5e544281aceedb955eade24c5bb",
+      "size": 514,
+      "url": "https://api.github.com/repos/Alb05/mine/git/blobs/78a4962aa433e5e544281aceedb955eade24c5bb"
+    },
+    {
+      "path": "src/maps/MenuMap.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c67596595f9991d14410e936719c8244e06b8b71",
+      "size": 2359,
+      "url": "https://api.github.com/repos/Alb05/mine/git/blobs/c67596595f9991d14410e936719c8244e06b8b71"
+    },
+    {
+      "path": "src/maps/MenuMap.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8fe245b0e5a8604849d17d396724a7c3830ca6f4",
+      "size": 518,
+      "url": "https://api.github.com/repos/Alb05/mine/git/blobs/8fe245b0e5a8604849d17d396724a7c3830ca6f4"
+    },
+    {
+      "path": "src/maps/MineMap.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4daa43fd5c886ea86619da6cb155631ec2b04ec5",
+      "size": 2365,
+      "url": "https://api.github.com/repos/Alb05/mine/git/blobs/4daa43fd5c886ea86619da6cb155631ec2b04ec5"
+    },
+    {
+      "path": "src/maps/MineMap.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "41a7b1c670ebfbc3883aeb0beea7fa812d3a611d",
+      "size": 518,
+      "url": "https://api.github.com/repos/Alb05/mine/git/blobs/41a7b1c670ebfbc3883aeb0beea7fa812d3a611d"
+    },
+    {
+      "path": "src/maps/SplashScreenMap.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3f0336764a8c3bad493da8f32a148362a8949afb",
+      "size": 2000,
+      "url": "https://api.github.com/repos/Alb05/mine/git/blobs/3f0336764a8c3bad493da8f32a148362a8949afb"
+    },
+    {
+      "path": "src/maps/SplashScreenMap.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3ea41919ff59ce29daad60e32355325a7e715067",
+      "size": 306,
+      "url": "https://api.github.com/repos/Alb05/mine/git/blobs/3ea41919ff59ce29daad60e32355325a7e715067"
+    },
+    {
+      "path": "src/maps/WinMap.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d637f216a289d3fc96f0ddaf4659cadb2601ffe6",
+      "size": 464,
+      "url": "https://api.github.com/repos/Alb05/mine/git/blobs/d637f216a289d3fc96f0ddaf4659cadb2601ffe6"
+    },
+    {
+      "path": "src/maps/WinMap.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6aca14f6c4b32570964534b4f67c3d8cc22d00b7",
+      "size": 506,
+      "url": "https://api.github.com/repos/Alb05/mine/git/blobs/6aca14f6c4b32570964534b4f67c3d8cc22d00b7"
+    },
+    {
+      "path": "src/maps/WindowMap.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d1189bcc33b7d1d6e4f6bc20b08cc81b1da4e4d7",
+      "size": 607,
+      "url": "https://api.github.com/repos/Alb05/mine/git/blobs/d1189bcc33b7d1d6e4f6bc20b08cc81b1da4e4d7"
+    },
+    {
+      "path": "src/maps/WindowMap.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3a94e9ca374d5b77029270043980128f24c8b69b",
+      "size": 572,
+      "url": "https://api.github.com/repos/Alb05/mine/git/blobs/3a94e9ca374d5b77029270043980128f24c8b69b"
+    },
+    {
+      "path": "src/tiles",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "7968b0a2d2e4ea754b696813be562f8eb4426f3e",
+      "url": "https://api.github.com/repos/Alb05/mine/git/trees/7968b0a2d2e4ea754b696813be562f8eb4426f3e"
+    },
+    {
+      "path": "src/tiles/MineTiles.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3fa9c5bd7b591c85e86361f8d8bd0ae2a25e173c",
+      "size": 5938,
+      "url": "https://api.github.com/repos/Alb05/mine/git/blobs/3fa9c5bd7b591c85e86361f8d8bd0ae2a25e173c"
+    },
+    {
+      "path": "src/tiles/MineTiles.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d1335dd04b238d465a1d2a9e38e8f5afe5bc546f",
+      "size": 632,
+      "url": "https://api.github.com/repos/Alb05/mine/git/blobs/d1335dd04b238d465a1d2a9e38e8f5afe5bc546f"
+    },
+    {
+      "path": "src/tiles/SplashScreenTiles.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "012a3c2d8f0642c0d7512834a2b1b8ed2c0673a0",
+      "size": 16529,
+      "url": "https://api.github.com/repos/Alb05/mine/git/blobs/012a3c2d8f0642c0d7512834a2b1b8ed2c0673a0"
+    },
+    {
+      "path": "src/tiles/SplashScreenTiles.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5ea897d55d71b1c974baf872790c05e76a9cd255",
+      "size": 293,
+      "url": "https://api.github.com/repos/Alb05/mine/git/blobs/5ea897d55d71b1c974baf872790c05e76a9cd255"
+    }
+  ],
+  "truncated": false
+}

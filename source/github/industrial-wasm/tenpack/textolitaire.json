@@ -1,0 +1,260 @@
+{
+  "sha": "3dd1f0679d853958d2ad243c27b06bb0cdfd3486",
+  "url": "https://api.github.com/repos/dr-norden/textolitaire/git/trees/3dd1f0679d853958d2ad243c27b06bb0cdfd3486",
+  "tree": [
+    {
+      "path": ".clang-format",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "eb7e359ecaf7bf0d1f276b8db8dc0077effb3aae",
+      "size": 204,
+      "url": "https://api.github.com/repos/dr-norden/textolitaire/git/blobs/eb7e359ecaf7bf0d1f276b8db8dc0077effb3aae"
+    },
+    {
+      "path": ".gitignore",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "97130ef39395785235516fea962dbf41cd5dcf5b",
+      "size": 358,
+      "url": "https://api.github.com/repos/dr-norden/textolitaire/git/blobs/97130ef39395785235516fea962dbf41cd5dcf5b"
+    },
+    {
+      "path": "CMakeLists.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ee0ee64173bc390f8e0687f540749aba5094c1d2",
+      "size": 1741,
+      "url": "https://api.github.com/repos/dr-norden/textolitaire/git/blobs/ee0ee64173bc390f8e0687f540749aba5094c1d2"
+    },
+    {
+      "path": "LICENSE",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fdddb29aa445bf3d6a5d843d6dd77e10a9f99657",
+      "size": 1211,
+      "url": "https://api.github.com/repos/dr-norden/textolitaire/git/blobs/fdddb29aa445bf3d6a5d843d6dd77e10a9f99657"
+    },
+    {
+      "path": "Makefile",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4d0c5f150d9174a4e5c892db2b690cf3d0c787fa",
+      "size": 236,
+      "url": "https://api.github.com/repos/dr-norden/textolitaire/git/blobs/4d0c5f150d9174a4e5c892db2b690cf3d0c787fa"
+    },
+    {
+      "path": "README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c9abd7f9a153438cea1b81c206bbc33f6e654fa6",
+      "size": 999,
+      "url": "https://api.github.com/repos/dr-norden/textolitaire/git/blobs/c9abd7f9a153438cea1b81c206bbc33f6e654fa6"
+    },
+    {
+      "path": "inc",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "eb248a2a2b1c5645204b1cd705255d31aa45b8fd",
+      "url": "https://api.github.com/repos/dr-norden/textolitaire/git/trees/eb248a2a2b1c5645204b1cd705255d31aa45b8fd"
+    },
+    {
+      "path": "inc/card.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "95ff06827f45a5737565ce819e760737a22148f4",
+      "size": 1152,
+      "url": "https://api.github.com/repos/dr-norden/textolitaire/git/blobs/95ff06827f45a5737565ce819e760737a22148f4"
+    },
+    {
+      "path": "inc/config.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "93264b715c307ff843c984db063f8d4bd4d2e123",
+      "size": 2318,
+      "url": "https://api.github.com/repos/dr-norden/textolitaire/git/blobs/93264b715c307ff843c984db063f8d4bd4d2e123"
+    },
+    {
+      "path": "inc/controls.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b61803853f8031074cb00cb9e178cad4ad476af0",
+      "size": 1242,
+      "url": "https://api.github.com/repos/dr-norden/textolitaire/git/blobs/b61803853f8031074cb00cb9e178cad4ad476af0"
+    },
+    {
+      "path": "inc/diskdata.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9c35e4a685ab9f9968af1133d5f244d96fd3de2d",
+      "size": 681,
+      "url": "https://api.github.com/repos/dr-norden/textolitaire/git/blobs/9c35e4a685ab9f9968af1133d5f244d96fd3de2d"
+    },
+    {
+      "path": "inc/display.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7b6bc1745c88b828bae1da6f7c7b52f71b875cd0",
+      "size": 733,
+      "url": "https://api.github.com/repos/dr-norden/textolitaire/git/blobs/7b6bc1745c88b828bae1da6f7c7b52f71b875cd0"
+    },
+    {
+      "path": "inc/game.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3d4342667fdf3fdabf0a8c440b4b11da5bf99178",
+      "size": 68,
+      "url": "https://api.github.com/repos/dr-norden/textolitaire/git/blobs/3d4342667fdf3fdabf0a8c440b4b11da5bf99178"
+    },
+    {
+      "path": "inc/input.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4c9f35700eded5933753c5ba7e96910de9b7cc9e",
+      "size": 111,
+      "url": "https://api.github.com/repos/dr-norden/textolitaire/git/blobs/4c9f35700eded5933753c5ba7e96910de9b7cc9e"
+    },
+    {
+      "path": "inc/solstack.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5217c9ac096fa8f58ea1f3854f4b07babe4804ce",
+      "size": 1506,
+      "url": "https://api.github.com/repos/dr-norden/textolitaire/git/blobs/5217c9ac096fa8f58ea1f3854f4b07babe4804ce"
+    },
+    {
+      "path": "inc/table.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8d2ef6758e208782734dadf9cab471e56eae5bcf",
+      "size": 1772,
+      "url": "https://api.github.com/repos/dr-norden/textolitaire/git/blobs/8d2ef6758e208782734dadf9cab471e56eae5bcf"
+    },
+    {
+      "path": "pic",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "4feedfdfad538bea8ae6891d6a497fb4073c9b68",
+      "url": "https://api.github.com/repos/dr-norden/textolitaire/git/trees/4feedfdfad538bea8ae6891d6a497fb4073c9b68"
+    },
+    {
+      "path": "pic/textolitaire-v1.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e6bcfef1cd7c75ab310482d62d18c59cc23f6394",
+      "size": 21524,
+      "url": "https://api.github.com/repos/dr-norden/textolitaire/git/blobs/e6bcfef1cd7c75ab310482d62d18c59cc23f6394"
+    },
+    {
+      "path": "pic/textolitaire-v2.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8b474ceb16908c3d29f2f4db28b87e1653fcc9aa",
+      "size": 25929,
+      "url": "https://api.github.com/repos/dr-norden/textolitaire/git/blobs/8b474ceb16908c3d29f2f4db28b87e1653fcc9aa"
+    },
+    {
+      "path": "src",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "e366bac6029b96f3face3bf1c07a16fcdae1f4fd",
+      "url": "https://api.github.com/repos/dr-norden/textolitaire/git/trees/e366bac6029b96f3face3bf1c07a16fcdae1f4fd"
+    },
+    {
+      "path": "src/card.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5673206d8cf085e742c09c0a867be0ee1d8c1f48",
+      "size": 754,
+      "url": "https://api.github.com/repos/dr-norden/textolitaire/git/blobs/5673206d8cf085e742c09c0a867be0ee1d8c1f48"
+    },
+    {
+      "path": "src/controls.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e0f2b87181521798104e2b5db80b97178d80e162",
+      "size": 5497,
+      "url": "https://api.github.com/repos/dr-norden/textolitaire/git/blobs/e0f2b87181521798104e2b5db80b97178d80e162"
+    },
+    {
+      "path": "src/diskdata.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a68c530106d6ca0fbf6648cdf814f3c9cdfd5734",
+      "size": 3586,
+      "url": "https://api.github.com/repos/dr-norden/textolitaire/git/blobs/a68c530106d6ca0fbf6648cdf814f3c9cdfd5734"
+    },
+    {
+      "path": "src/display-curses.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d96f14dcec3a1cc1008ce425eca8a1c5ba52c20c",
+      "size": 14629,
+      "url": "https://api.github.com/repos/dr-norden/textolitaire/git/blobs/d96f14dcec3a1cc1008ce425eca8a1c5ba52c20c"
+    },
+    {
+      "path": "src/display-term.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cb86422872a96c79da79ed07cee2435b698c4716",
+      "size": 8129,
+      "url": "https://api.github.com/repos/dr-norden/textolitaire/git/blobs/cb86422872a96c79da79ed07cee2435b698c4716"
+    },
+    {
+      "path": "src/game.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0bbd9dacd02a82eccc00d2a21ad9713c6cc4ee90",
+      "size": 6057,
+      "url": "https://api.github.com/repos/dr-norden/textolitaire/git/blobs/0bbd9dacd02a82eccc00d2a21ad9713c6cc4ee90"
+    },
+    {
+      "path": "src/input-curses.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1a03669f3f183764cb72de97d96c5b7f7d645165",
+      "size": 346,
+      "url": "https://api.github.com/repos/dr-norden/textolitaire/git/blobs/1a03669f3f183764cb72de97d96c5b7f7d645165"
+    },
+    {
+      "path": "src/input-random.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2465db28b77e8fc09f9747792979ab297cf3ad15",
+      "size": 437,
+      "url": "https://api.github.com/repos/dr-norden/textolitaire/git/blobs/2465db28b77e8fc09f9747792979ab297cf3ad15"
+    },
+    {
+      "path": "src/input-termios.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4f0d648e8d62ed6bc4718c1c6310fc6361294114",
+      "size": 1557,
+      "url": "https://api.github.com/repos/dr-norden/textolitaire/git/blobs/4f0d648e8d62ed6bc4718c1c6310fc6361294114"
+    },
+    {
+      "path": "src/main.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "059d721f8f0e1fe92c8e57251d7b592eede96d76",
+      "size": 86,
+      "url": "https://api.github.com/repos/dr-norden/textolitaire/git/blobs/059d721f8f0e1fe92c8e57251d7b592eede96d76"
+    },
+    {
+      "path": "src/solstack.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3fc6b49e45e28fe5bebdab98e961962e5b80a121",
+      "size": 3317,
+      "url": "https://api.github.com/repos/dr-norden/textolitaire/git/blobs/3fc6b49e45e28fe5bebdab98e961962e5b80a121"
+    },
+    {
+      "path": "src/table.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b8fca55576224d6a9588863877b7c02e0e75e4d9",
+      "size": 6736,
+      "url": "https://api.github.com/repos/dr-norden/textolitaire/git/blobs/b8fca55576224d6a9588863877b7c02e0e75e4d9"
+    }
+  ],
+  "truncated": false
+}

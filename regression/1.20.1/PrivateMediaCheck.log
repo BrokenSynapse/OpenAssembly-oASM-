@@ -1,0 +1,49 @@
+PrivateMediaCheck
+Exit code 0
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by com.sun.jna.Native in an unnamed module (file:/<home>/AppData/Roaming/ModrinthApp/meta/libraries/net/java/dev/jna/jna/5.12.1/jna-5.12.1.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+[18:22:10] [main/INFO]: Private game shaders active on NVIDIA TITAN V
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by io.netty.util.internal.PlatformDependent0$4 (file:/<home>/AppData/Roaming/ModrinthApp/meta/libraries/io/netty/netty-common/4.1.82.Final/netty-common-4.1.82.Final.jar)
+WARNING: Please consider reporting this to the maintainers of class io.netty.util.internal.PlatformDependent0$4
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+DoomLaunch[base=DOOM, patches=[]] frame 97 op 6 /0 size 0
+DoomLaunch[base=DOOM, patches=[]] frame 97 op 7 /3 size 0
+DoomLaunch[base=DOOM, patches=[]] frame 120 op 9 /3 size 26022
+DoomLaunch[base=DOOM, patches=[]] frame 140 op 6 /3 size 0
+DoomLaunch[base=DOOM, patches=[]] frame 141 op 7 /3 size 0
+DoomLaunch[base=DOOM, patches=[]] frame 153 op 8 /3 size 0
+DoomLaunch[base=DOOM, patches=[]] frame 153 op 8 /3 size 0
+DoomLaunch[base=DOOM, patches=[]] frames=180 loaded=26022 GPU span batches=247 GPU triangle frames=0
+[18:22:17] [main/INFO]: Private game shaders active on NVIDIA TITAN V
+ID1 frame 29 op 6 /0 size 0
+ID1 frame 29 op 7 /4 size 0
+ID1 frame 36 op 9 /4 size 35506
+ID1 frame 55 op 6 /4 size 0
+ID1 frame 56 op 7 /4 size 0
+ID1 frame 70 op 8 /4 size 0
+ID1 frame 70 op 8 /4 size 0
+ID1 frame 70 op 8 /4 size 0
+ID1 frames=100 loaded=35506 GPU span batches=0 GPU triangle frames=238
+[18:22:30] [main/INFO]: Private game shaders active on NVIDIA TITAN V
+DoomLaunch[base=DOOM, patches=[]] frame 97 op 6 /0 size 0
+DoomLaunch[base=DOOM, patches=[]] frame 97 op 7 /2 size 0
+DoomLaunch[base=DOOM, patches=[]] frame 120 op 9 /2 size 26022
+DoomLaunch[base=DOOM, patches=[]] frame 140 op 6 /2 size 0
+DoomLaunch[base=DOOM, patches=[]] frame 141 op 7 /2 size 0
+DoomLaunch[base=DOOM, patches=[]] frame 153 op 8 /2 size 0
+DoomLaunch[base=DOOM, patches=[]] frame 153 op 8 /2 size 0
+DoomLaunch[base=DOOM, patches=[]] frames=180 loaded=26022 GPU span batches=247 GPU triangle frames=0
+[18:22:38] [main/INFO]: Private game shaders active on NVIDIA TITAN V
+ID1 frame 29 op 6 /0 size 0
+ID1 frame 29 op 7 /2 size 0
+ID1 frame 36 op 9 /2 size 35506
+ID1 frame 55 op 6 /2 size 0
+ID1 frame 56 op 7 /2 size 0
+ID1 frame 70 op 8 /2 size 0
+ID1 frame 70 op 8 /2 size 0
+ID1 frame 70 op 8 /2 size 0
+ID1 frames=100 loaded=35506 GPU span batches=0 GPU triangle frames=241

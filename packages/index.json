@@ -6,14 +6,6 @@
       "cerberus": {
         "file": "installers/stitch/cerberus.wasm",
         "launch": "/home/stitch.wasm"
-      },
-      "selene": {
-        "file": "installers/stitch/selene.lua",
-        "launch": "run stitch.lua"
-      },
-      "burmese": {
-        "file": "installers/stitch/burmese.py",
-        "launch": "python /home/stitch.py"
       }
     },
     "apc": [
@@ -30,14 +22,6 @@
       "cerberus": {
         "file": "installers/dc-oasm/cerberus.wasm",
         "launch": "/home/dc18c.wasm"
-      },
-      "selene": {
-        "file": "installers/dc-oasm/selene.lua",
-        "launch": "run dc18c.lua"
-      },
-      "burmese": {
-        "file": "installers/dc-oasm/burmese.py",
-        "launch": "python /home/dc18c.py"
       }
     },
     "apc": [
@@ -54,14 +38,6 @@
       "cerberus": {
         "file": "installers/pm-oasm/cerberus.wasm",
         "launch": "pm.wasm"
-      },
-      "selene": {
-        "file": "installers/pm-oasm/selene.lua",
-        "launch": "run pm.lua"
-      },
-      "burmese": {
-        "file": "installers/pm-oasm/burmese.py",
-        "launch": "python pm.py"
       }
     },
     "apc": [
@@ -78,21 +54,9 @@
       "cerberus": {
         "file": "installers/notepad--/cerberus.wasm",
         "launch": "notepad.wasm"
-      },
-      "selene": {
-        "file": "installers/notepad--/selene.lua",
-        "launch": "run notepad.lua"
-      },
-      "burmese": {
-        "file": "installers/notepad--/burmese.py",
-        "launch": "python notepad.py"
       }
     },
     "apc": [
-      {
-        "version": "1.0",
-        "file": "native/notepad--/1.0.apc"
-      },
       {
         "version": "1.1",
         "file": "native/notepad--/1.1.apc"

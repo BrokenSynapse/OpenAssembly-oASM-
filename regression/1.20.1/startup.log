@@ -1,0 +1,10 @@
+OpenAssembly-1.20.1-1.0.17.jar  f8d821bd7e86d713171ee081e9dd4047ad51955a708a17d00e8f2eba0b64bc97
+Filtered isolated client log. Process exit 0.
+[30Dec2026 18:20:55.906] [modloading-worker-0/INFO] [net.minecraftforge.common.MinecraftForge/FORGE]: MinecraftForge v47.4.29 Initialized
+[30Dec2026 18:21:01.891] [Render thread/INFO] [net.minecraft.client.sounds.SoundEngine/SOUNDS]: Sound engine started
+[30Dec2026 18:21:07.269] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: OAsmLocalTest joined the game
+[30Dec2026 18:21:09.551] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Not Secure] [Server] OASM_PLACED SAVED_DISC
+[30Dec2026 18:21:09.553] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Not Secure] [Server] OASM_PLACED SAVED_RECORD
+[30Dec2026 18:21:09.565] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] [Server] OASM_PLACED SAVED_DISC
+[30Dec2026 18:21:09.566] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] [Server] OASM_PLACED SAVED_RECORD
+[30Dec2026 18:21:18.807] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Stopping server

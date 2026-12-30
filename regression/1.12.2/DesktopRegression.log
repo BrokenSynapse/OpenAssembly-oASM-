@@ -1,0 +1,15 @@
+Exit code 0
+Frame edges, corners, clamps, release without motion and fullscreen restore passed
+
+Boot and secondary disk scans, CD-RW rename, collision protection and multi-track indexing passed
+
+OC floppy file write, rename, nested search and readback passed
+
+K9 child window, movement, resize, maximize, restore and independent frame patches passed
+
+Standalone player catalog, read-only .mdk, spectrum and PCM preservation passed
+
+Standalone native worker scan, pointer play and quit passed
+
+Native shell scrollback, wheel, pages, play, pause, resume, stop passed
+

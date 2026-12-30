@@ -1,0 +1,12 @@
+The optional campaigns.wasm module uses libretro PrBoom under GNU GPL v2.
+See COPYING and AUTHORS in this directory.
+https://github.com/libretro/libretro-prboom/tree/3ce69027f03212a19ac257e7f6490dbc68e2e597
+Source archive SHA-256 5bdbb9cbd0cc7fbc6d710dbeb425b0d63c3d4da5ce513ee196c70412e695e7c4
+
+OpenAssembly supplies an offline WebAssembly frontend with a bounded two-WAD
+filesystem, private saves, display, input and spatial sound effect hooks.
+The accompanying rebuild_campaigns.py applies compatibility changes to the
+mixer and sound hooks, texture cache owner, save errors, empty lump reads,
+ordered keyboard input and WebAssembly callback signatures.
+Use forge120/BUILD.md in the OAsm source tree for the build instructions.
+No IWAD, campaign WAD or local game save is part of this package.

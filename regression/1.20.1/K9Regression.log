@@ -1,0 +1,12 @@
+K9Regression
+Exit code 0
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by io.netty.util.internal.PlatformDependent0$4 (file:/<home>/AppData/Roaming/ModrinthApp/meta/libraries/io/netty/netty-common/4.1.82.Final/netty-common-4.1.82.Final.jar)
+WARNING: Please consider reporting this to the maintainers of class io.netty.util.internal.PlatformDependent0$4
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+NUMA bank addressing and launcher error messages passed.
+CRT field rate, pixel clock, VRAM, game window and high-resolution scanout passed.
+Keyboard wake budget, virtual game lanes and concurrent private workers passed.
+K9 BROWN 166169 bytes, write 392.1 ms, readback 333.9 ms
+K9 SSD 166169 bytes, write 106.9 ms, readback 80.8 ms
+K9 package identity and legacy cell and full VGA mouse packet tests passed.

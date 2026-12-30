@@ -1,0 +1,55 @@
+{
+  "sha": "b461d4555016a218ad2d59c34f6081a86c7ffb9c",
+  "url": "https://api.github.com/repos/ivaneduardomv/SudokuAPI/git/trees/b461d4555016a218ad2d59c34f6081a86c7ffb9c",
+  "tree": [
+    {
+      "path": ".gitattributes",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dfe0770424b2a19faf507a501ebfc23be8f54e7b",
+      "size": 66,
+      "url": "https://api.github.com/repos/ivaneduardomv/SudokuAPI/git/blobs/dfe0770424b2a19faf507a501ebfc23be8f54e7b"
+    },
+    {
+      "path": ".gitignore",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "259148fa18f9fb7ef58563f4ff15fc7b172339fb",
+      "size": 270,
+      "url": "https://api.github.com/repos/ivaneduardomv/SudokuAPI/git/blobs/259148fa18f9fb7ef58563f4ff15fc7b172339fb"
+    },
+    {
+      "path": "LICENSE",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cf1ab25da0349f84a3fdd40032f0ce99db813b8b",
+      "size": 1210,
+      "url": "https://api.github.com/repos/ivaneduardomv/SudokuAPI/git/blobs/cf1ab25da0349f84a3fdd40032f0ce99db813b8b"
+    },
+    {
+      "path": "Sudoku.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f35472f973a8b32b381212b10d8148b7bf443d73",
+      "size": 1880,
+      "url": "https://api.github.com/repos/ivaneduardomv/SudokuAPI/git/blobs/f35472f973a8b32b381212b10d8148b7bf443d73"
+    },
+    {
+      "path": "Sudoku.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2f3efc3206fb3d03193cdd69eec128c5d1b692b5",
+      "size": 749,
+      "url": "https://api.github.com/repos/ivaneduardomv/SudokuAPI/git/blobs/2f3efc3206fb3d03193cdd69eec128c5d1b692b5"
+    },
+    {
+      "path": "main.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4e17d327785214657ca7781c5ad1a0554a982fea",
+      "size": 419,
+      "url": "https://api.github.com/repos/ivaneduardomv/SudokuAPI/git/blobs/4e17d327785214657ca7781c5ad1a0554a982fea"
+    }
+  ],
+  "truncated": false
+}

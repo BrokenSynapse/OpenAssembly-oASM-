@@ -1,0 +1,5 @@
+Exit code 0
+Cerberus 50 inputs, p95 1 turn, median 0.70 ms, p95 1.39 ms
+
+K9 50 inputs, p95 1 turn, median 1.08 ms, p95 1.80 ms
+
