@@ -41,6 +41,4 @@ The game launchers use **local player data**. Put your own WADs in `config/OpenA
 
 [Source guide](SOURCE-GUIDE.md) · [Build instructions](source/forge120/BUILD.md) · [APC catalog](packages/index.json) · [Regression logs](regression/)
 
-Cerberus is the sole supported OS. The project supplies no SeleneOS or BurmeseOS installers or Lua or Python guest interpreters. Existing registry IDs remain reserved for save compatibility. The source guide describes the independent local media path. Host-side Python scripts build and test the project. Small OpenComputers bridge scripts run on OpenComputers itself.
-
 The release source archive contains both loader trees, engine sources, notices and regression results. Preserve the licenses of third-party components when redistributing.
