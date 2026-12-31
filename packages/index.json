@@ -80,13 +80,55 @@
     ]
   },
   "quake": {
-    "name": "Ironwail / LibreQuake",
-    "version": "1.0",
+    "name": "Quake launcher",
+    "version": "1.1",
     "installers": {},
     "apc": [
       {
         "version": "1.0",
         "file": "native/quake/1.0.apc"
+      },
+      {
+        "version": "1.1",
+        "file": "native/quake/1.1.apc"
+      }
+    ]
+  },
+  "player": {
+    "name": "Player",
+    "version": "1.2",
+    "installers": {
+      "cerberus": {
+        "file": "installers/player/cerberus.wasm",
+        "launch": "/home/player.wasm"
+      }
+    },
+    "apc": [
+      {
+        "version": "1.2",
+        "file": "native/player/1.2.apc"
+      }
+    ]
+  },
+  "doom": {
+    "name": "DOOM launcher",
+    "version": "1.1",
+    "installers": {},
+    "apc": [
+      {
+        "version": "1.1",
+        "file": "native/doom/1.1.apc"
+      }
+    ]
+  },
+  "k9": {
+    "name": "K9 desktop",
+    "version": "1.0",
+    "installers": {},
+    "apc": [
+      {
+        "version": "1.0",
+        "file": "native/k9/1.0.apc"
       }
     ]
   }
