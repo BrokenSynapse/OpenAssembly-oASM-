@@ -3,11 +3,14 @@
 Connect the computer to an Internet Relay. The GitHub package index is
 [index.json](index.json). Keep relative paths together when mirroring it.
 
-Run `pkg refresh` and `pkg install player` to install Player 1.2.
+Run `pkg refresh` and `pkg install player` to install Player 1.3.
 For a managed K9 shortcut use APC instead. Run `apc -y`, then
 `apc -i /1/ player`. Use `-if` to replace an existing installation.
 Launch `/home/player.wasm` and select a disc or copied .mdk track.
-Playback requires a connected speaker.
+Playback requires a connected speaker. Next skips immediately. Toggle Loop
+with L to repeat the current track. With Loop off, playback stops at the end
+of the list. Minimize to keep listening. Close to stop playback on updated
+OpenAssembly 1.21.1 hosts.
 
 On the updated 1.21.1 guest, install the desktop with `apc -i /1/ k9`.
 K9, DOOM and Quake are APC packages. The 1.1 game launchers use your own
