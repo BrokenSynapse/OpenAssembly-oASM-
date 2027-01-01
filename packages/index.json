@@ -96,7 +96,7 @@
   },
   "player": {
     "name": "Player",
-    "version": "1.4",
+    "version": "1.5",
     "installers": {
       "cerberus": {
         "file": "installers/player/cerberus.wasm",
@@ -105,8 +105,8 @@
     },
     "apc": [
       {
-        "version": "1.4",
-        "file": "native/player/1.4.apc"
+        "version": "1.5",
+        "file": "native/player/1.5.apc"
       }
     ]
   },
