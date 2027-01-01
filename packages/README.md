@@ -3,10 +3,13 @@
 Connect the computer to an Internet Relay. The GitHub package index is
 [index.json](index.json). Keep relative paths together when mirroring it.
 
-Run `pkg refresh` and `pkg install player` to install Player 1.3.
+Run `pkg refresh` and `pkg install player` to install Player 1.4.
 For a managed K9 shortcut use APC instead. Run `apc -y`, then
 `apc -i /1/ player`. Use `-if` to replace an existing installation.
 Launch `/home/player.wasm` and select a disc or copied .mdk track.
+Existing Quake soundtrack discs appear as quake_02.mdk through quake_11.mdk
+on updated OpenAssembly 1.21.1 hosts. Keep the profile’s local recordings.
+Click the progress bar to seek. Seeking while paused keeps playback paused.
 Playback requires a connected speaker. Next skips immediately. Toggle Loop
 with L to repeat the current track. With Loop off, playback stops at the end
 of the list. Minimize to keep listening. Close to stop playback on updated
